@@ -57,8 +57,8 @@
   .cell.bad{animation:shake .3s}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   .pill{position:absolute;border:3px solid var(--pc);border-radius:999px;pointer-events:none;z-index:2;
-    animation:pop .35s ease-out}
-  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+    --rot:0deg;transform:rotate(var(--rot));animation:pop .35s ease-out}
+  @keyframes pop{from{transform:rotate(var(--rot)) scale(.6);opacity:0}to{transform:rotate(var(--rot)) scale(1);opacity:1}}
 
   .words{margin-top:14px;border:2px dashed #f0c070;border-radius:16px;padding:22px 8px 10px;position:relative;background:#fffdf6}
   .words .label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#fde6a8;
@@ -88,8 +88,10 @@
     h1{font-size:28px;margin:2px 0 0;letter-spacing:1px}
     .sub{font-size:14px;margin:0 0 4px}
     .deco{font-size:28px;top:24px}
-    .tabs{margin:4px 0 6px;gap:5px}
-    .tabs button{font-size:14px;padding:4px 13px}
+    .tabs{margin:4px -8px 6px;gap:5px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+      padding:0 8px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .tabs button{font-size:14px;padding:4px 13px;flex:0 0 auto}
     .status{margin:0 2px 5px}
     #sel{font-size:18px;min-height:26px;letter-spacing:2px}
     #count{font-size:14px}
@@ -150,23 +152,58 @@ const CATS = {
   snack:{tab:'간식', title:'간식 찾기', sub:'맛있는 간식을 찾아보세요.', deco:['🐟','🍩'], words:[
     ['붕어빵','🐟'],['어묵','🍢'],['떡볶이','🌶️'],['호빵','🥟'],['군고구마','🍠'],['호떡','🥞'],
     ['케이크','🍰'],['도넛','🍩'],['땅콩빵','🥜'],['솜사탕','🍭'],['쿠키','🍪'],['젤리','🍬'],
-    ['팝콘','🍿'],['초콜릿','🍫'],['와플','🧇'],['푸딩','🍮'],['군밤','🌰'],['빙수','🍧'],['핫도그','🌭']]},
+    ['팝콘','🍿'],['초콜릿','🍫'],['와플','🧇'],['푸딩','🍮'],['군밤','🌰'],['빙수','🍧'],
+    ['핫도그','🌭'],['컵케이크','🧁'],['요구르트','🥛'],['감자칩','🥔'],['꽈배기','🥨'],['인절미','🍡'],
+    ['식혜','🍶'],['주스','🧃'],['계란빵','🥚'],['츄러스','🥖'],['꿀떡','🍯'],['크로와상','🥐'],
+    ['과자','🍘'],['사탕','🍬']]},
   food:{tab:'음식', title:'음식 찾기', sub:'여러 가지 음식을 찾아보세요.', deco:['🍜','🍕'], words:[
     ['김밥','🍙'],['비빔밥','🥗'],['라면','🍜'],['피자','🍕'],['햄버거','🍔'],['짜장면','🍝'],
-    ['불고기','🥩'],['카레','🍛'],['만두','🥟'],['치킨','🍗'],['샌드위치','🥪'],['볶음밥','🍳'],
-    ['떡국','🥣'],['초밥','🍣'],['냉면','🧊'],['김치','🥬'],['삼계탕','🍲'],['달걀','🥚']]},
+    ['불고기','🔥'],['카레','🍛'],['만두','🥟'],['치킨','🍗'],['샌드위치','🥪'],['볶음밥','🍳'],
+    ['떡국','🥣'],['초밥','🍣'],['냉면','🧊'],['김치','🥬'],['삼계탕','🐔'],['달걀','🥚'],
+    ['된장국','🍲'],['미역국','🌊'],['갈비','🍖'],['스테이크','🥩'],['돈가스','🍽️'],['우동','🍥'],
+    ['짬뽕','🦐'],['칼국수','🥢'],['타코','🌮'],['파스타','🍝'],['주먹밥','🍙'],['잡채','🥕'],
+    ['순두부','🫕'],['토스트','🍞']]},
   animal:{tab:'동물', title:'동물 찾기', sub:'귀여운 동물을 찾아보세요.', deco:['🐶','🐰'], words:[
     ['강아지','🐶'],['고양이','🐱'],['토끼','🐰'],['호랑이','🐯'],['사자','🦁'],['코끼리','🐘'],
     ['기린','🦒'],['원숭이','🐵'],['펭귄','🐧'],['거북이','🐢'],['다람쥐','🐿️'],['돼지','🐷'],
-    ['판다','🐼'],['여우','🦊'],['고슴도치','🦔'],['오리','🦆'],['하마','🦛'],['부엉이','🦉'],['캥거루','🦘']]},
+    ['판다','🐼'],['여우','🦊'],['고슴도치','🦔'],['오리','🦆'],['하마','🦛'],['부엉이','🦉'],
+    ['캥거루','🦘'],['고래','🐳'],['상어','🦈'],['문어','🐙'],['개구리','🐸'],['병아리','🐤'],
+    ['고릴라','🦍'],['얼룩말','🦓'],['사슴','🦌'],['코알라','🐨'],['늑대','🐺'],['낙타','🐪'],
+    ['앵무새','🦜'],['독수리','🦅'],['나비','🦋'],['꿀벌','🐝'],['달팽이','🐌'],['돌고래','🐬'],
+    ['공룡','🦖'],['수달','🦦'],['악어','🐊'],['젖소','🐄'],['박쥐','🦇'],['오징어','🦑'],['홍학','🦩']]},
   thing:{tab:'사물', title:'사물 찾기', sub:'주변의 물건을 찾아보세요.', deco:['✏️','🎒'], words:[
     ['연필','✏️'],['가방','🎒'],['시계','⏰'],['우산','☂️'],['의자','🪑'],['안경','👓'],
     ['가위','✂️'],['컴퓨터','💻'],['전화기','☎️'],['텔레비전','📺'],['자전거','🚲'],['거울','🪞'],
-    ['침대','🛏️'],['숟가락','🥄'],['열쇠','🔑'],['모자','🧢'],['공책','📓'],['풍선','🎈']]}
+    ['침대','🛏️'],['숟가락','🥄'],['열쇠','🔑'],['모자','🧢'],['공책','📓'],['풍선','🎈'],
+    ['칫솔','🪥'],['비누','🧼'],['휴지','🧻'],['양말','🧦'],['장갑','🧤'],['운동화','👟'],
+    ['피아노','🎹'],['기타','🎸'],['카메라','📷'],['망원경','🔭'],['자석','🧲'],['망치','🔨'],
+    ['전구','💡'],['라디오','📻'],['바구니','🧺'],['편지','✉️'],['선물','🎁'],['왕관','👑'],
+    ['돋보기','🔍'],['촛불','🕯️'],['나팔','🎺'],['청바지','👖']]},
+  country:{tab:'나라', title:'나라 찾기', sub:'세계 여러 나라를 찾아보세요.', deco:['🌏','🚩'], words:[
+    ['한국','🇰🇷'],['일본','🇯🇵'],['중국','🇨🇳'],['미국','🇺🇸'],['영국','🇬🇧'],['프랑스','🇫🇷'],
+    ['독일','🇩🇪'],['이탈리아','🇮🇹'],['스페인','🇪🇸'],['캐나다','🇨🇦'],['호주','🇦🇺'],['브라질','🇧🇷'],
+    ['인도','🇮🇳'],['러시아','🇷🇺'],['멕시코','🇲🇽'],['태국','🇹🇭'],['베트남','🇻🇳'],['이집트','🇪🇬'],
+    ['필리핀','🇵🇭'],['몽골','🇲🇳'],['스위스','🇨🇭'],['그리스','🇬🇷'],['튀르키예','🇹🇷'],['네덜란드','🇳🇱'],
+    ['케냐','🇰🇪'],['칠레','🇨🇱'],['페루','🇵🇪'],['쿠바','🇨🇺'],['노르웨이','🇳🇴'],['스웨덴','🇸🇪'],
+    ['핀란드','🇫🇮'],['덴마크','🇩🇰'],['포르투갈','🇵🇹'],['싱가포르','🇸🇬'],['뉴질랜드','🇳🇿'],['대만','🇹🇼']]},
+  city:{tab:'도시', title:'도시 찾기', sub:'우리나라와 세계의 도시를 찾아보세요.', deco:['🏙️','🗼'], words:[
+    ['서울','🏙️'],['부산','🌊'],['인천','✈️'],['대구','🍎'],['대전','🔬'],['광주','🌸'],
+    ['울산','🐋'],['수원','🏰'],['제주','🍊'],['경주','🏯'],['전주','🍲'],['강릉','☕'],
+    ['춘천','🚣'],['여수','🌉'],['포항','🏭'],['안동','🎭'],
+    ['도쿄','🇯🇵'],['파리','🇫🇷'],['런던','🇬🇧'],['뉴욕','🗽'],['로마','🏛️'],['베이징','🇨🇳'],
+    ['시드니','🇦🇺'],['홍콩','🇭🇰'],['방콕','🇹🇭'],['하노이','🇻🇳'],['모스크바','🇷🇺'],['베를린','🇩🇪'],
+    ['마드리드','🇪🇸'],['카이로','🐫'],['오사카','🐙'],['두바이','🏜️'],['상하이','🌃'],['밴쿠버','🇨🇦']]},
+  people:{tab:'위인', title:'위인 찾기', sub:'훌륭한 위인을 찾아보세요.', deco:['📜','🏅'], words:[
+    ['세종대왕','📜'],['이순신','🚢'],['장영실','⏱️'],['김구','🇰🇷'],['유관순','🕊️'],['안중근','✊'],
+    ['신사임당','🦋'],['정약용','📚'],['을지문덕','🛡️'],['광개토왕','👑'],['허준','🌿'],['김정호','🗺️'],
+    ['안창호','🌱'],['방정환','🎈'],['김유신','🐎'],['주시경','✍️'],
+    ['에디슨','💡'],['뉴턴','🍎'],['퀴리','🧪'],['링컨','🎩'],['간디','👓'],['모차르트','🎹'],
+    ['베토벤','🎼'],['피카소','🎨'],['다윈','🐢'],['갈릴레이','🔭'],['콜럼버스','⛵'],['헬렌켈러','📖'],
+    ['슈바이처','🩺'],['고흐','🌻'],['장보고','⚓']]}
 };
 
 const N = 10, COUNT = 10;
-const DIRS = [[0,1],[1,0]];           // 오른쪽, 아래 (읽는 순서대로)
+const DIRS = [[0,1],[1,0],[1,1],[-1,1]];   // →, ↓, ↘, ↗ (모두 왼쪽→오른쪽 / 위→아래로 읽음)
 const COLORS = ['#ffd6d6','#d6ecff','#dff5d2','#fbe2ff','#fff0b8','#d9f4f1','#ffe1c4','#e4e0ff','#f6f0c8','#ffd9ec'];
 
 let cat = 'snack', grid = [], words = [], found = new Set(), path = [], startT = 0, colorIdx = 0;
@@ -191,7 +228,7 @@ function countOcc(g, w){
     let ok = true;
     for(let k=0;k<w.length;k++){
       const rr=r+dr*k, cc=c+dc*k;
-      if(rr>=N||cc>=N||g[rr*N+cc]!==w[k]){ok=false;break}
+      if(rr<0||rr>=N||cc>=N||g[rr*N+cc]!==w[k]){ok=false;break}
     }
     if(ok) n++;
   }
@@ -208,8 +245,10 @@ function buildBoard(list){
     for(const [w] of sorted){
       let placed = false;
       for(let t=0;t<300 && !placed;t++){
-        const [dr,dc] = DIRS[rnd(2)];
-        const r = rnd(N - dr*(w.length-1)), c = rnd(N - dc*(w.length-1));
+        const [dr,dc] = DIRS[rnd(DIRS.length)];
+        const span = w.length-1;
+        const r = dr>=0 ? rnd(N - dr*span) : span + rnd(N - span);
+        const c = rnd(N - dc*span);
         let fits = true;
         for(let k=0;k<w.length;k++){
           const v = g[(r+dr*k)*N + c+dc*k];
@@ -254,10 +293,16 @@ $('grid').addEventListener('pointermove', e => {
   const t = document.elementFromPoint(e.clientX, e.clientY);
   const c = t && t.closest('.cell');
   if(!c) return;
+  // 대각선으로 밀 때 모서리를 스치는 칸은 무시 (칸 가운데 근처에 왔을 때만 인정)
+  const b = c.getBoundingClientRect();
+  if(Math.hypot(e.clientX-(b.left+b.width/2), e.clientY-(b.top+b.height/2)) > b.width*0.38) return;
   const i = +c.dataset.i;
   if(i === lastCell) return;
   lastCell = i;
-  if(!path.includes(i)) tap(i);
+  if(path.includes(i)) return;
+  // 밀기 중에는 이어지는 칸만 받고, 아니면 무시 (선택이 끊기지 않게)
+  const next = [...path, i];
+  if(path.length && straight(next) && isPrefix(next.map(x=>grid[x]).join(''))) tap(i);
 });
 ['pointerup','pointercancel'].forEach(ev => window.addEventListener(ev, () => { dragging = false; lastCell = -1; }));
 
@@ -286,7 +331,7 @@ function straight(cells){
   if(cells.length < 2) return true;
   const dr = Math.floor(cells[1]/N) - Math.floor(cells[0]/N);
   const dc = cells[1]%N - cells[0]%N;
-  if(!((dr===0&&dc===1)||(dr===1&&dc===0))) return false;
+  if(!DIRS.some(([a,b]) => a===dr && b===dc)) return false;
   for(let k=2;k<cells.length;k++){
     if(Math.floor(cells[k]/N)-Math.floor(cells[k-1]/N)!==dr || cells[k]%N-cells[k-1]%N!==dc) return false;
   }
@@ -324,11 +369,16 @@ function markFound(w, cells){
   // 판 위에 단어 테두리
   const r0=Math.floor(cells[0]/N), c0=cells[0]%N, r1=Math.floor(cells.at(-1)/N), c1=cells.at(-1)%N;
   const p = document.createElement('div'); p.className='pill';
-  const pad = 0.6;
-  p.style.left   = `calc(${c0*10}% + ${pad}%)`;
-  p.style.top    = `calc(${r0*10}% + ${pad}%)`;
-  p.style.width  = `calc(${(c1-c0+1)*10}% - ${pad*2}%)`;
-  p.style.height = `calc(${(r1-r0+1)*10}% - ${pad*2}%)`;
+  // 가운데 점 + 길이 + 회전각으로 그려서 대각선도 처리
+  const dx = c1-c0, dy = r1-r0;
+  const len = Math.hypot(dx, dy)*10 + 10 - 1.2;      // % (판이 정사각형)
+  const thick = 10 - 1.2;
+  const cx = (c0+c1+1)*5, cy = (r0+r1+1)*5;
+  p.style.width  = `${len}%`;
+  p.style.height = `${thick}%`;
+  p.style.left   = `${cx - len/2}%`;
+  p.style.top    = `${cy - thick/2}%`;
+  p.style.setProperty('--rot', `${Math.atan2(dy, dx)*180/Math.PI}deg`);
   p.style.setProperty('--pc', shade(color));
   $('gridwrap').appendChild(p);
 
@@ -357,6 +407,8 @@ function setCat(k){
   $('title').textContent = C.title; $('sub').textContent = C.sub;
   $('decoL').textContent = C.deco[0]; $('decoR').textContent = C.deco[1];
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
+  const on = document.querySelector('.tabs button.on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
+  try{ localStorage.setItem('ws_cat', k); }catch(e){}
   newGame();
 }
 
@@ -374,7 +426,8 @@ $('againBtn').onclick = () => { $('done').classList.remove('show'); newGame(); }
 try{ $('who').value = localStorage.getItem('ws_who') || ''; }catch(e){}
 $('who').addEventListener('input', e => { try{ localStorage.setItem('ws_who', e.target.value); }catch(_){} });
 
-setCat('snack');
+let saved = 'snack'; try{ saved = localStorage.getItem('ws_cat') || 'snack'; }catch(e){}
+setCat(CATS[saved] ? saved : 'snack');
 </script>
 </body>
 </html>
