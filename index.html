@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fdf3e1">
+<title>낱말 찾기</title>
+<style>
+  :root{
+    --bg:#fdf3e1; --paper:#fffaf0; --ink:#4a2e1a; --line:#b8893c; --accent:#f3a43b;
+    --sel:#ffd75e; --red:#e8302a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+  body{min-height:100vh;display:flex;justify-content:center;padding:14px 10px 30px}
+  .sheet{width:100%;max-width:620px}
+
+  header{text-align:center;position:relative;padding-top:4px}
+  .name{display:flex;justify-content:flex-end;align-items:center;gap:6px;font-size:18px;font-weight:700}
+  .name input{width:150px;border:0;border-bottom:2px solid var(--ink);background:transparent;
+    font:inherit;color:var(--ink);padding:2px 4px;outline:none}
+  h1{margin:6px 0 2px;font-size:clamp(30px,8vw,44px);letter-spacing:2px}
+  .sub{margin:0 0 10px;font-size:clamp(15px,4vw,19px);font-weight:700;opacity:.85}
+  .deco{position:absolute;font-size:clamp(30px,8vw,46px);top:34px}
+  .deco.l{left:0}.deco.r{right:0}
+
+  .tabs{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+  .tabs button{border:2px solid var(--line);background:var(--paper);color:var(--ink);
+    font:inherit;font-size:16px;font-weight:700;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  .status{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;font-weight:700}
+  #sel{min-height:30px;font-size:20px;letter-spacing:3px;color:#b5651d}
+  #count{font-size:17px}
+  .btn{border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;
+    border-radius:10px;padding:8px 14px;cursor:pointer}
+
+  .board{background:var(--paper);border:3px solid #f6c48a;border-radius:18px;padding:10px;
+    box-shadow:0 0 0 6px #fde3bf inset}
+  .gridwrap{position:relative;width:100%;aspect-ratio:1/1;border:2px solid var(--line)}
+  #grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)}
+  .cell{display:flex;align-items:center;justify-content:center;border-right:1.5px solid var(--line);
+    border-bottom:1.5px solid var(--line);background:#fff;font-size:clamp(17px,5.2vw,30px);font-weight:800;
+    cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .12s;position:relative;z-index:1}
+  .cell:nth-child(10n){border-right:0}
+  .cell:nth-child(n+91){border-bottom:0}
+  .cell.found{background:var(--fc,#ffe9c7)}
+  .cell.sel{background:var(--sel)!important;transform:scale(.94);border-radius:8px}
+  .cell.bad{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  .pill{position:absolute;border:3px solid var(--pc);border-radius:999px;pointer-events:none;z-index:2;
+    animation:pop .35s ease-out}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .words{margin-top:14px;border:2px dashed #f0c070;border-radius:16px;padding:22px 8px 10px;position:relative;background:#fffdf6}
+  .words .label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#fde6a8;
+    border-radius:999px;padding:4px 18px;font-weight:800;font-size:17px;white-space:nowrap}
+  #list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}
+  .w{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px}
+  .w .em{font-size:clamp(32px,9vw,48px);line-height:1.15}
+  .w .t{font-size:clamp(14px,3.8vw,18px);font-weight:800;margin-top:2px;white-space:nowrap}
+  .w.got .em,.w.got .t{opacity:.55}
+  .w .circle{position:absolute;inset:-2px 4%;border:4px solid var(--red);border-radius:50%;
+    transform:rotate(-8deg);display:none}
+  .w.got .circle{display:block;animation:draw .4s ease-out}
+  @keyframes draw{from{transform:rotate(-8deg) scale(1.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+
+  .overlay{position:fixed;inset:0;background:rgba(60,35,10,.45);display:none;align-items:center;justify-content:center;z-index:10}
+  .overlay.show{display:flex}
+  .modal{background:var(--paper);border-radius:22px;padding:26px 30px;text-align:center;max-width:88vw;
+    box-shadow:0 10px 40px rgba(0,0,0,.25)}
+  .modal .big{font-size:56px}
+  .modal h2{margin:6px 0}
+  .modal p{margin:4px 0 16px;font-size:17px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header>
+    <div class="name">반 이름: <input id="who" maxlength="12"></div>
+    <span class="deco l" id="decoL">🐟</span><span class="deco r" id="decoR">🍩</span>
+    <h1>[ <span id="title">간식 찾기</span> ]</h1>
+    <p class="sub" id="sub">맛있는 간식을 찾아보세요.</p>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="status">
+    <span id="sel"></span>
+    <span><span id="count">0 / 10</span>&nbsp;&nbsp;<button class="btn" id="newBtn">새 문제</button></span>
+  </div>
+
+  <div class="board">
+    <div class="gridwrap" id="gridwrap"><div id="grid"></div></div>
+  </div>
+
+  <section class="words">
+    <div class="label">🍁 찾아야 할 단어 🍁</div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<div class="overlay" id="done">
+  <div class="modal">
+    <div class="big">🎉</div>
+    <h2>다 찾았어요!</h2>
+    <p id="doneMsg"></p>
+    <button class="btn" id="againBtn">한 번 더!</button>
+  </div>
+</div>
+
+<script>
+/* ===== 섹터별 단어 (4글자 이하) ===== */
+const CATS = {
+  snack:{tab:'간식', title:'간식 찾기', sub:'맛있는 간식을 찾아보세요.', deco:['🐟','🍩'], words:[
+    ['붕어빵','🐟'],['어묵','🍢'],['떡볶이','🌶️'],['호빵','🥟'],['군고구마','🍠'],['호떡','🥞'],
+    ['케이크','🍰'],['도넛','🍩'],['땅콩빵','🥜'],['솜사탕','🍭'],['쿠키','🍪'],['젤리','🍬'],
+    ['팝콘','🍿'],['초콜릿','🍫'],['와플','🧇'],['푸딩','🍮'],['군밤','🌰'],['빙수','🍧'],['핫도그','🌭']]},
+  food:{tab:'음식', title:'음식 찾기', sub:'여러 가지 음식을 찾아보세요.', deco:['🍜','🍕'], words:[
+    ['김밥','🍙'],['비빔밥','🥗'],['라면','🍜'],['피자','🍕'],['햄버거','🍔'],['짜장면','🍝'],
+    ['불고기','🥩'],['카레','🍛'],['만두','🥟'],['치킨','🍗'],['샌드위치','🥪'],['볶음밥','🍳'],
+    ['떡국','🥣'],['초밥','🍣'],['냉면','🧊'],['김치','🥬'],['삼계탕','🍲'],['달걀','🥚']]},
+  animal:{tab:'동물', title:'동물 찾기', sub:'귀여운 동물을 찾아보세요.', deco:['🐶','🐰'], words:[
+    ['강아지','🐶'],['고양이','🐱'],['토끼','🐰'],['호랑이','🐯'],['사자','🦁'],['코끼리','🐘'],
+    ['기린','🦒'],['원숭이','🐵'],['펭귄','🐧'],['거북이','🐢'],['다람쥐','🐿️'],['돼지','🐷'],
+    ['판다','🐼'],['여우','🦊'],['고슴도치','🦔'],['오리','🦆'],['하마','🦛'],['부엉이','🦉'],['캥거루','🦘']]},
+  thing:{tab:'사물', title:'사물 찾기', sub:'주변의 물건을 찾아보세요.', deco:['✏️','🎒'], words:[
+    ['연필','✏️'],['가방','🎒'],['시계','⏰'],['우산','☂️'],['의자','🪑'],['안경','👓'],
+    ['가위','✂️'],['컴퓨터','💻'],['전화기','☎️'],['텔레비전','📺'],['자전거','🚲'],['거울','🪞'],
+    ['침대','🛏️'],['숟가락','🥄'],['열쇠','🔑'],['모자','🧢'],['공책','📓'],['풍선','🎈']]}
+};
+
+const N = 10, COUNT = 10;
+const DIRS = [[0,1],[1,0]];           // 오른쪽, 아래 (읽는 순서대로)
+const COLORS = ['#ffd6d6','#d6ecff','#dff5d2','#fbe2ff','#fff0b8','#d9f4f1','#ffe1c4','#e4e0ff','#f6f0c8','#ffd9ec'];
+
+let cat = 'snack', grid = [], words = [], found = new Set(), path = [], startT = 0, colorIdx = 0;
+
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random()*n);
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]} return a; };
+
+/* 단어 고르기: 서로 포함 관계(사탕/솜사탕 등)인 단어는 같이 안 뽑음 */
+function pickWords(pool){
+  const out = [];
+  for(const w of shuffle(pool.slice())){
+    if(out.some(o => o[0].includes(w[0]) || w[0].includes(o[0]))) continue;
+    out.push(w); if(out.length === COUNT) break;
+  }
+  return out;
+}
+
+function countOcc(g, w){
+  let n = 0;
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++) for(const [dr,dc] of DIRS){
+    let ok = true;
+    for(let k=0;k<w.length;k++){
+      const rr=r+dr*k, cc=c+dc*k;
+      if(rr>=N||cc>=N||g[rr*N+cc]!==w[k]){ok=false;break}
+    }
+    if(ok) n++;
+  }
+  return n;
+}
+
+/* 판 만들기: 단어 배치 → 빈칸을 같은 섹터 글자로 채움 → 각 단어가 딱 1번만 나오는지 확인 */
+function buildBoard(list){
+  const pool = CATS[cat].words.map(w=>w[0]).join('');
+  const sorted = list.slice().sort((a,b)=>b[0].length-a[0].length);
+  for(let attempt=0; attempt<500; attempt++){
+    const g = Array(N*N).fill(null);
+    let ok = true;
+    for(const [w] of sorted){
+      let placed = false;
+      for(let t=0;t<300 && !placed;t++){
+        const [dr,dc] = DIRS[rnd(2)];
+        const r = rnd(N - dr*(w.length-1)), c = rnd(N - dc*(w.length-1));
+        let fits = true;
+        for(let k=0;k<w.length;k++){
+          const v = g[(r+dr*k)*N + c+dc*k];
+          if(v!==null && v!==w[k]){fits=false;break}
+        }
+        if(fits){ for(let k=0;k<w.length;k++) g[(r+dr*k)*N + c+dc*k] = w[k]; placed = true; }
+      }
+      if(!placed){ ok=false; break; }
+    }
+    if(!ok) continue;
+    for(let f=0; f<40; f++){
+      const filled = g.map(v => v ?? pool[rnd(pool.length)]);
+      if(list.every(([w]) => countOcc(filled, w) === 1)) return filled;
+    }
+  }
+  return null;
+}
+
+function newGame(){
+  let g = null, list;
+  while(!g){ list = pickWords(CATS[cat].words); g = buildBoard(list); }
+  grid = g; words = list; found = new Set(); path = []; colorIdx = 0; startT = Date.now();
+  shuffle(COLORS);
+  document.querySelectorAll('.pill').forEach(p=>p.remove());
+  renderGrid(); renderList(); updateStatus();
+}
+
+function renderGrid(){
+  const el = $('grid'); el.innerHTML = '';
+  grid.forEach((ch,i)=>{
+    const d = document.createElement('div');
+    d.className = 'cell'; d.textContent = ch; d.dataset.i = i;
+    d.addEventListener('pointerdown', e => { e.preventDefault(); tap(i); });
+    el.appendChild(d);
+  });
+}
+
+function renderList(){
+  const el = $('list'); el.innerHTML = '';
+  words.forEach(([w,em])=>{
+    const d = document.createElement('div');
+    d.className = 'w' + (found.has(w) ? ' got' : ''); d.dataset.w = w;
+    d.innerHTML = `<div class="em">${em}</div><div class="t">${w}</div><div class="circle"></div>`;
+    el.appendChild(d);
+  });
+}
+
+function updateStatus(){
+  $('sel').textContent = path.map(i=>grid[i]).join('');
+  $('count').textContent = `${found.size} / ${words.length}`;
+  document.querySelectorAll('.cell').forEach(c=>c.classList.toggle('sel', path.includes(+c.dataset.i)));
+}
+
+const remaining = () => words.map(w=>w[0]).filter(w=>!found.has(w));
+const isPrefix = s => remaining().some(w => w.startsWith(s));
+
+function straight(cells){
+  if(cells.length < 2) return true;
+  const dr = Math.floor(cells[1]/N) - Math.floor(cells[0]/N);
+  const dc = cells[1]%N - cells[0]%N;
+  if(!((dr===0&&dc===1)||(dr===1&&dc===0))) return false;
+  for(let k=2;k<cells.length;k++){
+    if(Math.floor(cells[k]/N)-Math.floor(cells[k-1]/N)!==dr || cells[k]%N-cells[k-1]%N!==dc) return false;
+  }
+  return true;
+}
+
+function tap(i){
+  // 마지막 칸을 다시 누르면 한 칸 취소
+  if(path.length && path[path.length-1]===i){ path.pop(); updateStatus(); return; }
+
+  const next = [...path, i];
+  const text = next.map(x=>grid[x]).join('');
+  if(path.length && !path.includes(i) && straight(next) && isPrefix(text)){
+    path = next;
+  }else if(isPrefix(grid[i])){
+    path = [i];                       // 새로 시작
+  }else{
+    path = [];
+    const c = document.querySelector(`.cell[data-i="${i}"]`);
+    c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+  }
+
+  const now = path.map(x=>grid[x]).join('');
+  if(path.length && remaining().includes(now)) markFound(now, path.slice());
+  updateStatus();
+}
+
+function markFound(w, cells){
+  found.add(w); path = [];
+  const color = COLORS[colorIdx++ % COLORS.length];
+  cells.forEach(i=>{
+    const c = document.querySelector(`.cell[data-i="${i}"]`);
+    c.classList.add('found'); c.style.setProperty('--fc', color);
+  });
+  // 판 위에 단어 테두리
+  const r0=Math.floor(cells[0]/N), c0=cells[0]%N, r1=Math.floor(cells.at(-1)/N), c1=cells.at(-1)%N;
+  const p = document.createElement('div'); p.className='pill';
+  const pad = 0.6;
+  p.style.left   = `calc(${c0*10}% + ${pad}%)`;
+  p.style.top    = `calc(${r0*10}% + ${pad}%)`;
+  p.style.width  = `calc(${(c1-c0+1)*10}% - ${pad*2}%)`;
+  p.style.height = `calc(${(r1-r0+1)*10}% - ${pad*2}%)`;
+  p.style.setProperty('--pc', shade(color));
+  $('gridwrap').appendChild(p);
+
+  const card = document.querySelector(`.w[data-w="${w}"]`);
+  if(card) card.classList.add('got');
+
+  if(found.size === words.length){
+    const s = Math.round((Date.now()-startT)/1000);
+    const who = $('who').value.trim();
+    $('doneMsg').textContent = `${who ? who+', ' : ''}${Math.floor(s/60)}분 ${s%60}초 만에 ${words.length}개를 모두 찾았어요!`;
+    setTimeout(()=>$('done').classList.add('show'), 500);
+  }
+}
+
+function shade(hex){ // 테두리용으로 조금 진하게
+  const n = parseInt(hex.slice(1),16);
+  const f = v => Math.max(0, Math.floor(v*0.72)).toString(16).padStart(2,'0');
+  return '#'+f(n>>16)+f((n>>8)&255)+f(n&255);
+}
+
+function setCat(k){
+  cat = k;
+  const C = CATS[k];
+  $('title').textContent = C.title; $('sub').textContent = C.sub;
+  $('decoL').textContent = C.deco[0]; $('decoR').textContent = C.deco[1];
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.k===k));
+  newGame();
+}
+
+// 탭
+for(const k in CATS){
+  const b = document.createElement('button');
+  b.textContent = CATS[k].tab; b.dataset.k = k;
+  b.onclick = () => setCat(k);
+  $('tabs').appendChild(b);
+}
+$('newBtn').onclick = newGame;
+$('againBtn').onclick = () => { $('done').classList.remove('show'); newGame(); };
+
+// 반 이름 기억
+try{ $('who').value = localStorage.getItem('ws_who') || ''; }catch(e){}
+$('who').addEventListener('input', e => { try{ localStorage.setItem('ws_who', e.target.value); }catch(_){} });
+
+setCat('snack');
+</script>
+</body>
+</html>
