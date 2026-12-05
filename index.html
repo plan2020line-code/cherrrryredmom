@@ -74,7 +74,7 @@
   @keyframes draw{from{transform:translate(-50%,-50%) rotate(-8deg) scale(1.4);opacity:0}
     to{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
 
-  .overlay{position:fixed;inset:0;background:rgba(60,35,10,.45);display:none;align-items:center;justify-content:center;z-index:10}
+  .overlay{position:fixed;inset:0;background:rgba(60,35,10,.45);display:none;align-items:center;justify-content:center;z-index:60}
   .overlay.show{display:flex}
   .modal{background:var(--paper);border-radius:22px;padding:26px 30px;text-align:center;max-width:88vw;
     box-shadow:0 10px 40px rgba(0,0,0,.25)}
@@ -290,6 +290,80 @@
     .rotate div{font-size:60px;animation:turn 1.6s ease-in-out infinite}
     @keyframes turn{50%{transform:rotate(-90deg)}}
   }
+  .cell.hint{animation:hintb .55s ease-in-out 6;z-index:4}
+  @keyframes hintb{50%{background:#ffb84d;transform:scale(1.15);border-radius:10px}}
+  .btn:disabled{opacity:.35}
+  .size b small{font-size:.6em;opacity:.6;font-weight:700}
+  .stars{font-size:44px;letter-spacing:4px;margin:4px 0}
+  .stars span{display:inline-block;animation:ballIn .35s ease-out both;color:#d9c9a8}
+  .modal .crit{font-size:13px;opacity:.65;margin:-8px 0 14px}
+
+  /* ===== 난이도 카드 (게임 공통) ===== */
+  .lvcards{margin:6px auto 0}
+  .lvic{font-size:40px;width:56px;text-align:center;flex:0 0 auto}
+  .size.s{border-color:#c6a3f0;box-shadow:0 4px 0 #e3d1f8}
+  .screen .size{color:#2b2b2b}
+  .linkbtn{display:block;margin:16px auto 0;background:none;border:0;font:inherit;font-size:16px;font-weight:800;color:#666;text-decoration:underline;cursor:pointer}
+  .modechips{justify-content:center;margin:4px 0 10px}
+  .modechips button{padding:0 12px}
+  .res small{display:block;font-size:15px;opacity:.6;margin-top:2px}
+  .res.rank1{color:#e08a00;font-size:28px}
+  /* 개구리 모드 */
+  .pad.target::after{content:'🌸';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(9vw,40px)}
+  .arw.hid{background:#a9b8d6;color:#fff;font-size:calc(var(--aw,52px)*.45);font-weight:900}
+  .fopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .arrows.opt{margin:0;padding:8px;border:3px solid transparent;cursor:pointer;width:100%;flex-wrap:nowrap;gap:6px}
+  .arrows.opt.chosen{border-color:#ff8a4c}
+  .arrows.opt.right{border-color:#2fb36a;background:#eafaf0}
+  .arrows.opt.wrong{border-color:#e8302a;background:#fff0ef}
+  #frog .fmsg{font-size:18px}
+  /* 가위바위보 콤보·빨라지기 */
+  .combo{text-align:center;font-size:20px;font-weight:900;color:#e8590c;min-height:28px;margin-top:4px}
+  .combo b{background:#ff6b3d;color:#fff;border-radius:8px;padding:0 6px}
+  .combo.up{animation:comboUp .5s ease-out}
+  @keyframes comboUp{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+  .qbar{height:8px;border-radius:99px;background:#e2e2e2;overflow:hidden;width:min(62vw,240px);margin:10px auto 0}
+  .qbar i{display:block;height:100%;width:100%;background:#ffb24c}
+  #rps h2{margin:4px 0}
+  .rstat b{color:#4caf6e}
+  /* 꽃가루 · 알림 */
+  .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:200}
+  #toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:#4a2e1a;color:#fff;
+    font-weight:800;font-size:17px;padding:12px 20px;border-radius:999px;opacity:0;z-index:210;pointer-events:none;white-space:nowrap;
+    transition:opacity .3s,transform .3s}
+  #toast.show{animation:toastIn 2.8s ease forwards}
+  @keyframes toastIn{0%{opacity:0;transform:translate(-50%,30px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+  /* 출석 도장 */
+  .attend{display:block;width:100%;border:2px solid #f0d3a8;background:#fff;border-radius:18px;padding:10px 12px 8px;margin:0 0 14px;
+    font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+  .attend .atop{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:15px}
+  .attend .atop span{font-size:13px;font-weight:800;opacity:.75}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px}
+  .dd{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .dd i{font-style:normal;font-size:11px;font-weight:800;opacity:.55}
+  .dd span{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;
+    background:#f7efe2;color:#b59a77}
+  .dd span.st{background:#ffe3ec;font-size:20px}
+  .dd.today span{box-shadow:0 0 0 2px #f3a43b}
+  .modal.cal{width:min(92vw,380px);padding:18px 16px}
+  .calnav{display:flex;justify-content:space-between;align-items:center;font-size:20px;margin-bottom:10px}
+  .calnav button{border:0;background:#f7efe2;border-radius:10px;width:40px;height:36px;font-size:16px;cursor:pointer}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .calgrid i{font-style:normal;font-size:12px;font-weight:800;opacity:.55;padding-bottom:2px}
+  .calgrid span{aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#b59a77}
+  .calgrid span.st{background:#ffe3ec;font-size:20px}
+  .calgrid span.today{box-shadow:0 0 0 2px #f3a43b}
+  .calsum{font-size:15px;margin:12px 0 12px}
+  @media (max-width:480px){ #home .logo{font-size:40px} #home h1{font-size:30px;margin:0} #home p.lead{margin-bottom:12px} }
+  @media (max-height:860px){
+    #home .logo{display:none} #home h1{margin-top:0}
+    .game{padding-top:10px;padding-bottom:10px;margin-bottom:9px} .attend{margin-bottom:10px}
+  }
+  @media (max-height:720px){
+    .lvcards{gap:9px} .lvcards .size{padding:9px 16px} .lvcards .lvic{font-size:32px} .lvcards .size b{font-size:21px}
+    #lotto h2,#rps h2,#frog h2{margin-top:6px}
+    .screen .desc{margin-bottom:8px}
+  }
 </style>
 </head>
 <body>
@@ -299,6 +373,7 @@
     <div class="logo">🧠</div>
     <h1>두뇌 놀이터</h1>
     <p class="lead">하고 싶은 놀이를 골라 주세요</p>
+    <button class="attend" id="attend" onclick="openCal()"></button>
     <button class="game" onclick="location.hash='#word'"><span class="ic">🔎</span><div><b>낱말 찾기</b><span>숨어 있는 낱말을 찾아요</span></div></button>
     <button class="game lotto" onclick="location.hash='#lotto'"><span class="ic">🎱</span><div><b>로또 번호 기억</b><span>2초 동안 본 번호를 맞혀요</span></div></button>
     <button class="game" style="border-color:#8fd3a0;box-shadow:0 5px 0 #c6ebcf" onclick="location.hash='#frog'"><span class="ic">🐸</span><div><b>개구리 길 찾기</b><span>화살표대로 가면 어디에 도착할까요?</span></div></button>
@@ -325,9 +400,9 @@
   <h1>낱말 찾기</h1>
   <p>판 크기를 골라 주세요</p>
   <div class="sizes">
-    <button class="size e" data-n="6"><div class="mini" data-n="6"></div><div><b>6 × 6</b><span>쉬움 · 단어 6개 · 글자 크게</span></div></button>
-    <button class="size m" data-n="8"><div class="mini" data-n="8"></div><div><b>8 × 8</b><span>보통 · 단어 8개</span></div></button>
-    <button class="size h" data-n="10"><div class="mini" data-n="10"></div><div><b>10 × 10</b><span>어려움 · 단어 10개</span></div></button>
+    <button class="size e" data-n="6"><div class="mini" data-n="6"></div><div><b>쉬움 <small>6×6</small></b><span>단어 6개 · 글자 크게 · 힌트 없음</span></div></button>
+    <button class="size m" data-n="8"><div class="mini" data-n="8"></div><div><b>중간 <small>8×8</small></b><span>단어 8개 · 💡 힌트 1번</span></div></button>
+    <button class="size h" data-n="10"><div class="mini" data-n="10"></div><div><b>어려움 <small>10×10</small></b><span>단어 10개 · 💡 힌트 2번</span></div></button>
   </div>
 </div>
 
@@ -343,7 +418,7 @@
 
   <div class="status">
     <span id="sel"></span>
-    <span><span id="count">0 / 10</span>&nbsp;&nbsp;<button class="btn ghost" id="sizeBtn">10×10</button> <button class="btn" id="newBtn">새 문제</button></span>
+    <span><span id="count">0 / 10</span>&nbsp;&nbsp;<button class="btn ghost" id="hintBtn">💡 2</button> <button class="btn ghost" id="sizeBtn">10×10</button> <button class="btn" id="newBtn">새 문제</button></span>
   </div>
 
   <div class="board">
@@ -356,11 +431,17 @@
   </section>
 </div>
 
+<div class="overlay" id="calOv" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal cal"><div id="calBody"></div><button class="btn" onclick="$('calOv').classList.remove('show')">닫기</button></div>
+</div>
+
 <div class="overlay" id="done">
   <div class="modal">
     <div class="big">🎉</div>
     <h2>다 찾았어요!</h2>
+    <div class="stars" id="doneStars"></div>
     <p id="doneMsg"></p>
+    <p class="crit" id="doneCrit"></p>
     <button class="btn" id="againBtn">한 번 더!</button>
   </div>
 </div>
@@ -492,6 +573,7 @@ function newGame(){
   grid = g; words = list; found = new Set(); path = []; colorIdx = 0; startT = Date.now();
   shuffle(COLORS);
   document.querySelectorAll('.pill').forEach(p=>p.remove());
+  hintsLeft = HINTS[N] || 0; updHint();
   renderGrid(); renderList(); updateStatus();
 }
 
@@ -610,10 +692,48 @@ function markFound(w, cells){
     setTimeout(()=>buzz([90,70,90,70,160]), 400);
     const s = Math.round((Date.now()-startT)/1000);
     const who = $('who').value.trim();
-    $('doneMsg').textContent = `${who ? who+', ' : ''}${Math.floor(s/60)}분 ${s%60}초 만에 ${words.length}개를 모두 찾았어요!`;
+    const [a3, a2] = STAR_SEC[N], st = s <= a3 ? 3 : s <= a2 ? 2 : 1;
+    const mmss = t => (t>=60 ? `${Math.floor(t/60)}분 ` : '') + `${t%60}초`;
+    let best = {}; try{ best = JSON.parse(localStorage.getItem('ws_best')||'{}'); }catch(e){}
+    const isBest = !best[N] || s < best[N];
+    if(isBest){ best[N] = s; try{ localStorage.setItem('ws_best', JSON.stringify(best)); }catch(e){} }
+    $('doneStars').innerHTML = [1,2,3].map(k=>`<span class="${k<=st?'on':''}" style="animation-delay:${k*180}ms">${k<=st?'⭐':'☆'}</span>`).join('');
+    $('doneMsg').textContent = `${who ? who+', ' : ''}${mmss(s)} 만에 ${words.length}개를 모두 찾았어요!` + (isBest ? ' 🏆 최고 기록!' : '');
+    markPlayed(); setTimeout(() => confetti(st === 3 ? 170 : 100), 450);
+    $('doneCrit').textContent = `⭐⭐⭐ ${mmss(a3)} 안 · ⭐⭐ ${mmss(a2)} 안 · 최고 ${mmss(best[N])}`;
     setTimeout(()=>$('done').classList.add('show'), 500);
   }
 }
+
+/* ===== 힌트 ===== */
+const HINTS = {6:0, 8:1, 10:2};
+const STAR_SEC = {6:[45,90], 8:[80,150], 10:[120,220]};   // ⭐⭐⭐ / ⭐⭐ 기준(초)
+let hintsLeft = 0;
+function findStart(w){
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++) for(const [dr,dc] of DIRS){
+    let ok = true;
+    for(let k=0;k<w.length;k++){ const rr=r+dr*k, cc=c+dc*k; if(rr<0||rr>=N||cc>=N||grid[rr*N+cc]!==w[k]){ ok=false; break; } }
+    if(ok) return r*N+c;
+  }
+  return -1;
+}
+function updHint(){
+  const b = $('hintBtn'), max = HINTS[N] || 0;
+  b.style.display = max ? '' : 'none';
+  b.textContent = `💡 ${hintsLeft}`;
+  b.disabled = hintsLeft <= 0;
+}
+function useHint(){
+  const rem = remaining();
+  if(hintsLeft <= 0 || !rem.length) return;
+  const w = rem[rnd(rem.length)], i = findStart(w);
+  if(i < 0) return;
+  hintsLeft--; updHint();
+  path = []; updateStatus();
+  const c = document.querySelector(`.cell[data-i="${i}"]`);
+  c.classList.remove('hint'); void c.offsetWidth; c.classList.add('hint');
+}
+$('hintBtn').onclick = useHint;
 
 function shade(hex){ // 테두리용으로 조금 진하게
   const n = parseInt(hex.slice(1),16);
@@ -665,39 +785,69 @@ document.querySelectorAll('.mini').forEach(m => {
 $('sizeBtn').onclick = () => goTo('#word');
 
 /* =====================================================
+   공통: 난이도 카드
+   ===================================================== */
+function lvCards(items){
+  return `<div class="sizes lvcards">${items.map(it=>
+    `<button class="size ${it.cls}" onclick="${it.on}"><div class="lvic">${it.ic}</div><div><b>${it.title}</b><span>${it.sub}</span></div></button>`).join('')}</div>`;
+}
+const homeBtn = `<button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>`;
+const grayBtn = 'style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a"';
+
+/* =====================================================
    로또 번호 기억 게임
    ===================================================== */
-const LT = { count:5, sec:2, nums:[], inputs:[], cur:0, phase:'intro', streak:0, timers:[] };
-try{ Object.assign(LT, JSON.parse(localStorage.getItem('lotto_opt')||'{}')); }catch(e){}
+const LT = { count:5, sec:2, mode:'free', stage:1, nums:[], inputs:[], cur:0, phase:'menu', streak:0, timers:[] };
+try{ const o = JSON.parse(localStorage.getItem('lotto_opt')||'{}'); if(o.count) LT.count=o.count; if(o.sec) LT.sec=o.sec; }catch(e){}
+const LT_STAGES = [[3,3],[4,3],[4,2],[5,2],[5,1.5],[6,2],[6,1.5],[6,1],[7,1.5],[7,1]];   // [번호 개수, 보는 시간]
+const ltStageCfg = s => LT_STAGES[Math.min(s, LT_STAGES.length)-1];
 const LIN = () => $('lottoIn');
 const ltColor = n => n<=10?'#f5b800':n<=20?'#4aa8e8':n<=30?'#ff6b5e':n<=40?'#8a8a8a':'#7cc242';
 const ball = (n,cls='',d=0) => `<div class="ball ${cls}" style="background:${ltColor(n)};animation-delay:${d}ms">${n}</div>`;
 const ltClear = () => { LT.timers.forEach(clearTimeout); LT.timers = []; };
 const ltLater = (fn,ms) => LT.timers.push(setTimeout(fn,ms));
 function ltBest(){ try{ return JSON.parse(localStorage.getItem('lotto_best')||'{}'); }catch(e){ return {}; } }
+function ltSetBest(b){ try{ localStorage.setItem('lotto_best', JSON.stringify(b)); }catch(e){} }
 function ltSaveOpt(){ try{ localStorage.setItem('lotto_opt', JSON.stringify({count:LT.count, sec:LT.sec})); }catch(e){} }
 
 function ltTop(){
-  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
-    <span class="info">번호 ${LT.count}개 · ${LT.sec}초${LT.streak?` · 🔥 연속 ${LT.streak}번`:''}</span></div>`;
+  const info = LT.phase==='menu' ? '' : LT.mode==='step'
+    ? `🪜 ${LT.stage}단계 · 번호 ${LT.count}개 · ${LT.sec}초`
+    : `번호 ${LT.count}개 · ${LT.sec}초${LT.streak?` · 🔥 연속 ${LT.streak}번`:''}`;
+  return `<div class="ltop">${homeBtn}<span class="info">${info}</span></div>`;
 }
 
+function ltMenu(){
+  ltClear(); LT.phase = 'menu'; LT.streak = 0;
+  const best = ltBest();
+  LIN().innerHTML = `${ltTop()}
+    <h2>로또 번호 기억하기</h2>
+    <p class="desc">꿈에 조상님이 1등 번호를 알려 주셨어요!<br>잠깐 보고 외운 뒤 맞혀 보세요.</p>
+    ${lvCards([
+      {cls:'e', ic:'🌱', title:'쉬움',   sub:'번호 4개 · 3초 동안 보기', on:'ltFree(4,3)'},
+      {cls:'m', ic:'🌿', title:'중간',   sub:'번호 5개 · 2초 동안 보기', on:'ltFree(5,2)'},
+      {cls:'h', ic:'🌳', title:'어려움', sub:'번호 6개 · 2초 동안 보기', on:'ltFree(6,2)'},
+      {cls:'s', ic:'🪜', title:'단계 모드', sub:`맞힐수록 늘고 빨라져요 · 최고 ${best.stage?best.stage+'단계':'없음'}`, on:'ltStep()'}])}
+    <button class="linkbtn" onclick="ltIntro()">⚙️ 개수·시간 직접 정하기</button>`;
+}
+function ltFree(c,s){ LT.mode='free'; LT.count=c; LT.sec=s; LT.streak=0; ltSaveOpt(); ltStart(); }
+function ltStep(){ LT.mode='step'; LT.stage=1; [LT.count, LT.sec] = ltStageCfg(1); ltStart(); }
+
 function ltIntro(){
-  ltClear(); LT.phase = 'intro';
+  ltClear(); LT.phase = 'intro'; LT.mode = 'free';
   const best = ltBest();
   const chip = (key, vals, unit) => `<div class="chips">${vals.map(v=>
     `<button class="${LT[key]===v?'on':''}" onclick="LT.${key}=${v};ltSaveOpt();ltIntro()">${v}${unit}</button>`).join('')}</div>`;
   LIN().innerHTML = `${ltTop()}
-    <h2>로또 번호 기억하기</h2>
-    <p class="desc">꿈에 조상님이 이번 주 1등 번호를 알려 주셨어요!<br>
-      <b>${LT.sec}초</b> 동안 번호를 외운 뒤 맞혀 보세요.</p>
+    <h2>직접 정하기</h2>
     <div class="opts">
       <div class="opt"><b>번호 개수</b>${chip('count',[3,4,5,6,7],'')}</div>
       <div class="opt"><b>보는 시간</b>${chip('sec',[1,2,3,5],'초')}</div>
       <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[LT.count]?`${LT.count}개 · 연속 ${best[LT.count]}번 성공`:'아직 없어요'}</span></div>
     </div>
     <div class="sleep">😴💭</div>
-    <button class="lbtn" onclick="ltStart()">시작하기</button>`;
+    <button class="lbtn" onclick="LT.streak=0;ltStart()">시작하기</button>
+    <button class="lbtn" ${grayBtn} onclick="ltMenu()">← 난이도 선택</button>`;
 }
 
 function ltStart(){
@@ -706,7 +856,7 @@ function ltStart(){
   LT.nums = shuffle(pool).slice(0, LT.count);
   LT.inputs = Array(LT.count).fill(''); LT.cur = 0;
   LT.phase = 'ready';
-  LIN().innerHTML = `${ltTop()}<h2>준비하세요…</h2><div class="balls"></div><div class="sleep">😴💤</div>`;
+  LIN().innerHTML = `${ltTop()}<h2>${LT.mode==='step'?`🪜 ${LT.stage}단계`:'준비하세요…'}</h2><div class="balls"></div><div class="sleep">😴💤</div>`;
   ltLater(ltShow, 900);
 }
 
@@ -749,10 +899,16 @@ function ltKey(k){
     const nv = v + k;
     if(nv === '0' || +nv > 45) return ltNope();          // 1~45만
     LT.inputs[LT.cur] = nv;
-    // 두 자리가 됐거나, 5~9처럼 뒤에 더 붙을 수 없는 숫자면 다음 칸으로
     if((nv.length === 2 || +nv >= 5) && LT.cur < last) LT.cur++;
   }
   ltInput();
+}
+
+/* 등수: 다 맞히면 1등, 1개 틀리면 2등 … 4개 틀리면 5등, 그 아래는 꽝 */
+function ltRank(hit, n){
+  const miss = n - hit;
+  if(hit === 0 || miss > 4) return { rank:0, text:'꽝! 다시 해 볼까요?' };
+  return { rank:miss+1, text:`${['🥇 1등','🥈 2등','🥉 3등','4등','5등'][miss]} 당첨!` };
 }
 
 function ltCheck(){
@@ -760,41 +916,60 @@ function ltCheck(){
   const left = LT.nums.slice();
   const ok = LT.inputs.map(v => { const i = left.indexOf(+v); if(i>=0){ left.splice(i,1); return true; } return false; });
   const hit = ok.filter(Boolean).length, all = hit === LT.count;
-  let msg;
-  if(all){
-    LT.streak++; buzz([90,70,90,70,160]);
-    const best = ltBest();
-    if(LT.streak > (best[LT.count]||0)){ best[LT.count] = LT.streak; try{ localStorage.setItem('lotto_best', JSON.stringify(best)); }catch(e){} }
-    msg = `🎉 1등 당첨! ${LT.count}개 모두 맞혔어요`;
+  const R = ltRank(hit, LT.count);
+  const best = ltBest();
+  let title, btns, extra = '';
+  markPlayed();
+  if(LT.mode === 'step'){
+    if(all){
+      LT.stage++;
+      const newBest = LT.stage-1 > (best.stage||0);
+      if(newBest){ best.stage = LT.stage-1; ltSetBest(best); }
+      title = `🪜 ${LT.stage-1}단계 통과!`; confetti(newBest ? 140 : 70); buzz([90,70,160]);
+      const [c,s] = ltStageCfg(LT.stage);
+      extra = `<div class="answer">다음: 번호 ${c}개 · ${s}초${newBest?' · 🏆 최고 기록!':''}</div>`;
+      btns = `<button class="lbtn sub" onclick="[LT.count,LT.sec]=ltStageCfg(LT.stage);ltStart()">다음 단계 ▶ (${LT.stage}단계)</button>
+        <button class="lbtn" ${grayBtn} onclick="ltMenu()">그만하기</button>`;
+    }else{
+      title = `${LT.stage}단계에서 멈췄어요`; buzz(60);
+      extra = `<div class="answer">최고 기록: ${best.stage||0}단계</div>`;
+      btns = `<button class="lbtn" onclick="ltStep()">1단계부터 다시</button>
+        <button class="lbtn" ${grayBtn} onclick="ltMenu()">난이도 선택</button>`;
+    }
   }else{
-    LT.streak = 0; buzz(60);
-    msg = hit ? `${LT.count}개 중 ${hit}개 맞혔어요` : `아쉬워요, 다시 해 볼까요?`;
+    if(all){
+      LT.streak++; buzz([90,70,90,70,160]); confetti(110);
+      if(LT.streak > (best[LT.count]||0)){ best[LT.count] = LT.streak; ltSetBest(best); }
+    }else{ LT.streak = 0; buzz(60); }
+    title = all ? '대박!' : '결과';
+    btns = `${all && LT.count<7 ? `<button class="lbtn sub" onclick="LT.count++;ltSaveOpt();ltStart()">한 개 더! (${LT.count+1}개 도전)</button>`:''}
+      <button class="lbtn" onclick="ltStart()">${all?'같은 개수로 계속':'다시 하기'}</button>
+      <button class="lbtn" ${grayBtn} onclick="ltMenu()">난이도 선택</button>`;
   }
-  LIN().innerHTML = `${ltTop()}<h2>${all?'대박!':'결과'}</h2>
-    <div class="res">${msg}</div>
+  LIN().innerHTML = `${ltTop()}<h2>${title}</h2>
+    <div class="res rank${R.rank}">${R.text}<small>${LT.count}개 중 ${hit}개 맞힘</small></div>
     <div class="balls">${LT.inputs.map((v,i)=>`<div class="slot ${ok[i]?'ok':'no'}">${v}<span class="mk">${ok[i]?'✅':'❌'}</span></div>`).join('')}</div>
     ${all?'':`<div class="answer">꿈에서 본 번호<div class="balls">${LT.nums.map((n,i)=>ball(n,'sm',i*50)).join('')}</div></div>`}
-    <div style="margin-top:auto">
-      ${all && LT.count<7 ? `<button class="lbtn sub" onclick="LT.count++;ltSaveOpt();ltStart()">한 개 더! (${LT.count+1}개 도전)</button>`:''}
-      <button class="lbtn" onclick="ltStart()">${all?'같은 개수로 계속':'다시 하기'}</button>
-      <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="ltIntro()">설정 바꾸기</button>
-    </div>`;
+    ${extra}
+    <div style="margin-top:auto">${btns}</div>`;
 }
 
 /* =====================================================
    개구리 길 찾기
    ===================================================== */
-const FG = { n:4, bent:false, steps:[], start:0, end:0, path:[], streak:0, busy:false, timers:[] };
-try{ Object.assign(FG, JSON.parse(localStorage.getItem('frog_opt')||'{}')); }catch(e){}
+const FG_LV = { e:{n:3,bent:false,name:'쉬움'}, m:{n:5,bent:false,name:'중간'}, h:{n:6,bent:true,name:'어려움'} };
+const FG_MODE = { basic:'기본', memo:'외우기', pick:'화살표 고르기' };
+const FG = { lv:'e', mode:'basic', n:3, bent:false, steps:[], start:0, end:0, path:[], opts:[], ans:0, streak:0, busy:false, timers:[] };
+try{ const o = JSON.parse(localStorage.getItem('frog_opt')||'{}'); if(FG_MODE[o.mode]) FG.mode = o.mode; }catch(e){}
 const FIN = () => $('frogIn');
 const FS = 5;                                          // 5×5 연잎
 const DV = { U:[0,-1], D:[0,1], L:[-1,0], R:[1,0] };
 const fgClear = () => { FG.timers.forEach(clearTimeout); FG.timers = []; };
 const fgLater = (fn,ms) => FG.timers.push(setTimeout(fn,ms));
-const fgSave = () => { try{ localStorage.setItem('frog_opt', JSON.stringify({n:FG.n, bent:FG.bent})); }catch(e){} };
-function fgBest(){ try{ return JSON.parse(localStorage.getItem('frog_best')||'{}'); }catch(e){ return {}; } }
+const fgSave = () => { try{ localStorage.setItem('frog_opt', JSON.stringify({mode:FG.mode})); }catch(e){} };
+function fgBest(){ try{ return JSON.parse(localStorage.getItem('frog_best2')||'{}'); }catch(e){ return {}; } }
 
-/* 화살표 그림: 'U' 같은 한 방향 = 한 칸, 'UL' 같은 꺾인 화살표 = 위로 한 칸 → 왼쪽으로 한 칸 */
+/* 화살표 그림: 'U' = 한 칸, 'UL' = 위로 한 칸 → 왼쪽 한 칸 (꺾인 화살표) */
 function arrowSVG(m){
   const W = 'stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const d2 = DV[m[m.length-1]];
@@ -810,111 +985,177 @@ function arrowSVG(m){
   const head = `${E[0]-4.5*d2[0]+4.5*px},${E[1]-4.5*d2[1]+4.5*py} ${E[0]},${E[1]} ${E[0]-4.5*d2[0]-4.5*px},${E[1]-4.5*d2[1]-4.5*py}`;
   return `<svg viewBox="0 0 24 24"><polyline ${W} points="${pts.map(p=>p.join(',')).join(' ')}"/><polyline ${W} points="${head}"/></svg>`;
 }
-
+const fgMoves = () => ['U','D','L','R'].concat(FG.bent ? ['UL','UR','DL','DR','LU','LD','RU','RD'] : []);
+function fgPath(start, steps){
+  let x = start%FS, y = Math.floor(start/FS); const p = [start];
+  for(const m of steps) for(const c of m){
+    x += DV[c][0]; y += DV[c][1];
+    if(x<0||y<0||x>=FS||y>=FS) return null;
+    p.push(y*FS+x);
+  }
+  return p;
+}
+function fgDistract(){
+  const moves = fgMoves(), out = [], seen = new Set([FG.steps.join()]);
+  for(let t=0; t<600 && out.length<2; t++){
+    const s = FG.steps.slice();
+    s[rnd(s.length)] = moves[rnd(moves.length)];
+    if(t > 300) s[rnd(s.length)] = moves[rnd(moves.length)];
+    const p = fgPath(FG.start, s);
+    if(!p || p[p.length-1] === FG.end || seen.has(s.join())) continue;
+    seen.add(s.join()); out.push(s);
+  }
+  return out;
+}
 function fgMake(){
-  const moves = ['U','D','L','R'];
-  if(FG.bent) ['UL','UR','DL','DR','LU','LD','RU','RD'].forEach(m=>moves.push(m));
+  const moves = fgMoves();
   for(let tries=0; tries<500; tries++){
     let x = rnd(FS), y = rnd(FS);
-    const start = y*FS+x, steps = [], path = [start];
+    const start = y*FS+x, steps = [];
     let ok = true;
     for(let k=0; k<FG.n; k++){
-      const cand = shuffle(moves.slice()).filter(m => {
-        let cx=x, cy=y;
-        for(const c of m){ cx+=DV[c][0]; cy+=DV[c][1]; if(cx<0||cy<0||cx>=FS||cy>=FS) return false; }
-        return true;
-      });
+      const cand = shuffle(moves.slice()).filter(m => fgPath(y*FS+x, [m]));
       if(!cand.length){ ok=false; break; }
       const m = cand[0]; steps.push(m);
-      for(const c of m){ x+=DV[c][0]; y+=DV[c][1]; path.push(y*FS+x); }
+      for(const c of m){ x+=DV[c][0]; y+=DV[c][1]; }
     }
     const end = y*FS+x;
-    if(ok && end !== start){ Object.assign(FG, {steps, start, end, path}); return; }
+    if(!ok || end === start) continue;
+    Object.assign(FG, {steps, start, end, path:fgPath(start, steps)});
+    if(FG.mode === 'pick'){
+      const d = fgDistract();
+      if(d.length < 2) continue;
+      FG.opts = shuffle([steps, ...d]);
+      FG.ans = FG.opts.indexOf(steps);
+    }
+    return;
   }
 }
 
 function fgTop(){
-  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
-    <span class="info">화살표 ${FG.n}개${FG.bent?' · 꺾임':''}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}</span></div>`;
+  const info = FG.busy===null ? '' : `${FG_LV[FG.lv].name} · ${FG_MODE[FG.mode]}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}`;
+  return `<div class="ltop">${homeBtn}<span class="info" id="fgInfo">${info}</span></div>`;
 }
 
-function fgIntro(){
-  fgClear(); FG.busy = false;
-  const best = fgBest(), key = FG.n + (FG.bent?'b':'');
-  const chip = (vals, cur, fn, lab=v=>v) => `<div class="chips">${vals.map(v=>
-    `<button class="${cur===v?'on':''}" onclick="${fn}(${JSON.stringify(v)})">${lab(v)}</button>`).join('')}</div>`;
+function fgMenu(){
+  fgClear(); FG.busy = null; FG.streak = 0;
+  const best = fgBest(), b = lv => best[FG.mode+'_'+lv];
+  const how = {
+    basic:'위쪽 화살표 순서대로 가면<br><b>마지막에 도착할 연잎</b>을 눌러 보세요!',
+    memo:'화살표가 <b>3초 뒤에 사라져요.</b><br>잘 외워 두었다가 도착할 연잎을 눌러 보세요!',
+    pick:'🌸 꽃이 핀 연잎까지 가려면<br><b>어떤 화살표 순서</b>로 가야 할까요?'
+  }[FG.mode];
   FIN().innerHTML = `${fgTop()}
     <h2>개구리 길 찾기</h2>
-    <p class="desc">개구리가 위쪽 화살표 순서대로 연잎을 건너가요.<br>
-      <b>마지막에 도착할 연잎</b>을 눌러 보세요!</p>
-    <div class="opts">
-      <div class="opt"><b>화살표 개수</b>${chip([3,4,5,6,8], FG.n, 'fgSetN')}</div>
-      <div class="opt"><b>꺾인 화살표</b>${chip([false,true], FG.bent, 'fgSetB', v=>v?'켜기':'끄기')}</div>
-      <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[key]?`연속 ${best[key]}번 성공`:'아직 없어요'}</span></div>
-    </div>
-    <div class="legend"><div class="arw">${arrowSVG('R')}</div> 한 칸
-      ${FG.bent?`&nbsp;&nbsp;<div class="arw">${arrowSVG('UL')}</div> 위로 한 칸 → 왼쪽 한 칸`:''}</div>
-    <div class="sleep">🐸</div>
-    <button class="lbtn" onclick="fgStart()">시작하기</button>`;
+    <div class="chips modechips">${Object.entries(FG_MODE).map(([k,v])=>
+      `<button class="${FG.mode===k?'on':''}" onclick="FG.mode='${k}';fgSave();fgMenu()">${v}</button>`).join('')}</div>
+    <p class="desc">${how}</p>
+    ${lvCards([
+      {cls:'e', ic:'🌱', title:'쉬움',   sub:`화살표 3개 · 한 칸씩${b('e')?` · 최고 연속 ${b('e')}`:''}`, on:"fgGo('e')"},
+      {cls:'m', ic:'🌿', title:'중간',   sub:`화살표 5개 · 한 칸씩${b('m')?` · 최고 연속 ${b('m')}`:''}`, on:"fgGo('m')"},
+      {cls:'h', ic:'🌳', title:'어려움', sub:`화살표 6개 · 꺾인 화살표${b('h')?` · 최고 연속 ${b('h')}`:''}`, on:"fgGo('h')"}])}
+    <div class="legend"><div class="arw">${arrowSVG('R')}</div> 한 칸 &nbsp;&nbsp;<div class="arw">${arrowSVG('UL')}</div> 위로 한 칸 → 왼쪽 한 칸</div>`;
 }
-function fgSetN(v){ FG.n = v; fgSave(); fgIntro(); }
-function fgSetB(v){ FG.bent = v; fgSave(); fgIntro(); }
+function fgGo(lv){ FG.lv = lv; FG.n = FG_LV[lv].n; FG.bent = FG_LV[lv].bent; FG.streak = 0; fgStart(); }
 
 function fgPos(i){ return `left:${(i%FS)*20}%;top:${Math.floor(i/FS)*20}%`; }
+const arwRow = (steps, d=60) => steps.map((m,i)=>`<div class="arw" style="animation-delay:${i*d}ms">${arrowSVG(m)}</div>`).join('');
 
 function fgStart(){
-  fgClear(); fgMake(); FG.busy = false;
-  const aw = FG.n <= 6 ? 52 : 44;
+  fgClear(); fgMake();
+  const pick = FG.mode === 'pick', memo = FG.mode === 'memo';
+  FG.busy = memo;                                     // 외우기: 화살표가 사라질 때까지 못 누름
+  const aw = FG.n <= 5 ? 50 : 44;
   FIN().innerHTML = `${fgTop()}
-    <div class="arrows" style="--aw:${aw}px">${FG.steps.map((m,i)=>`<div class="arw" style="animation-delay:${i*60}ms">${arrowSVG(m)}</div>`).join('')}</div>
+    ${pick ? '' : `<div class="arrows" id="fArr" style="--aw:${aw}px">${arwRow(FG.steps)}</div>`}
+    ${memo ? `<div class="bar" style="margin:-6px 20px 10px"><i id="fBar"></i></div>` : ''}
     <div class="pond">
-      <div class="pads">${Array.from({length:FS*FS},(_,i)=>`<div class="pad ${i===FG.start?'start':''}" onclick="fgPick(${i})"></div>`).join('')}</div>
+      <div class="pads">${Array.from({length:FS*FS},(_,i)=>
+        `<div class="pad ${pick && i===FG.end ? 'target' : ''}" ${pick ? '' : `onclick="fgPick(${i})"`}></div>`).join('')}</div>
       <div class="frogc" id="frogC" style="${fgPos(FG.start)}">🐸</div>
     </div>
-    <div class="fmsg" id="fmsg">도착할 연잎을 눌러 보세요</div>
+    <div class="fmsg" id="fmsg">${pick ? '🌸 연잎까지 가는 화살표를 골라 보세요' : memo ? '화살표를 외우세요! 👀' : '도착할 연잎을 눌러 보세요'}</div>
+    ${pick ? `<div class="fopts">${FG.opts.map((s,i)=>
+      `<button class="arrows opt" style="--aw:${FG.n<=5?40:36}px" onclick="fgChoose(${i})">${arwRow(s,30)}</button>`).join('')}</div>` : ''}
     <div id="fbtns" style="margin-top:auto"></div>`;
+  if(memo){
+    const bar = $('fBar');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.style.transition = 'width 3s linear'; bar.style.width = '0%'; }));
+    fgLater(() => {
+      document.querySelectorAll('#fArr .arw').forEach(a => { a.classList.add('hid'); a.dataset.svg = a.innerHTML; a.innerHTML = '?'; });
+      bar.parentNode.style.visibility = 'hidden';
+      $('fmsg').textContent = '도착할 연잎을 눌러 보세요';
+      FG.busy = false; buzz(30);
+    }, 3000);
+  }
 }
 
-function fgPick(i){
-  if(FG.busy) return;
-  FG.busy = true;
-  const pads = document.querySelectorAll('.pad'), arws = document.querySelectorAll('.arw');
-  pads[i].classList.add('pick');
-  const frog = $('frogC');
-  $('fmsg').textContent = '개구리가 출발해요…';
-  // 화살표 하나씩 따라 이동
+/* 화살표를 하나씩 따라 개구리가 깡충깡충 */
+function fgRun(steps, arws, done){
+  const path = fgPath(FG.start, steps), frog = $('frogC');
   let t = 300, k = 1;
-  FG.steps.forEach((m, si) => {
+  steps.forEach((m, si) => {
     fgLater(() => { arws.forEach((a,j)=>{ a.classList.toggle('now', j===si); a.classList.toggle('done', j<si); }); }, t);
     for(const _ of m){
-      const idx = FG.path[k++];
+      const idx = path[k++];
       fgLater(() => { frog.style.cssText = fgPos(idx); frog.classList.remove('hop'); void frog.offsetWidth; frog.classList.add('hop'); }, t);
       t += 380;
     }
     t += 120;
   });
-  fgLater(() => {
-    arws.forEach(a=>{ a.classList.remove('now'); a.classList.add('done'); });
+  fgLater(() => { arws.forEach(a=>{ a.classList.remove('now'); a.classList.add('done'); }); done(); }, t + 200);
+}
+
+function fgPick(i){
+  if(FG.busy) return;
+  FG.busy = true;
+  const pads = document.querySelectorAll('.pad');
+  const arws = [...document.querySelectorAll('#fArr .arw')];
+  arws.forEach(a => { if(a.dataset.svg){ a.innerHTML = a.dataset.svg; a.classList.remove('hid'); } });   // 외우기: 정답 공개
+  pads[i].classList.add('pick');
+  $('fmsg').textContent = '개구리가 출발해요…';
+  fgRun(FG.steps, arws, () => {
     const ok = i === FG.end;
     pads[FG.end].classList.add('goal');
-    if(ok){ pads[i].classList.remove('pick'); FG.streak++; buzz([90,70,160]);
-      const best = fgBest(), key = FG.n + (FG.bent?'b':'');
-      if(FG.streak > (best[key]||0)){ best[key] = FG.streak; try{ localStorage.setItem('frog_best', JSON.stringify(best)); }catch(e){} }
-    } else { FG.streak = 0; buzz(60); }
-    $('fmsg').innerHTML = ok ? '🎉 정답! 딱 맞혔어요' : '아쉬워요! <span style="color:#2fb36a">초록색</span> 연잎이 정답이에요';
-    document.querySelector('#frog .info').innerHTML = `화살표 ${FG.n}개${FG.bent?' · 꺾임':''}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}`;
-    $('fbtns').innerHTML = `
-      ${ok && FG.n<8 && FG.streak%3===0 ? `<button class="lbtn sub" onclick="FG.n=${FG.n===6?8:FG.n+1};fgSave();fgStart()">화살표 늘리기! (${FG.n===6?8:FG.n+1}개 도전)</button>`:''}
-      <button class="lbtn" onclick="fgStart()">다음 문제</button>
-      <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="fgIntro()">설정 바꾸기</button>`;
-  }, t + 200);
+    if(ok) pads[i].classList.remove('pick');
+    fgResult(ok, '<span style="color:#2fb36a">초록색</span> 연잎이 정답이에요');
+  });
+}
+
+function fgChoose(i){
+  if(FG.busy) return;
+  FG.busy = true;
+  const rows = document.querySelectorAll('.fopts .opt');
+  rows[i].classList.add('chosen');
+  $('fmsg').textContent = '개구리가 출발해요…';
+  fgRun(FG.opts[i], [...rows[i].querySelectorAll('.arw')], () => {
+    const ok = i === FG.ans;
+    rows[FG.ans].classList.add('right');
+    if(!ok) rows[i].classList.add('wrong');
+    fgResult(ok, '<span style="color:#2fb36a">초록색 테두리</span>가 정답이에요');
+  });
+}
+
+function fgResult(ok, hint){
+  markPlayed();
+  const best = fgBest(), key = FG.mode+'_'+FG.lv;
+  if(ok){
+    FG.streak++; buzz([90,70,160]);
+    const nb = FG.streak > (best[key]||0);
+    if(nb){ best[key] = FG.streak; try{ localStorage.setItem('frog_best2', JSON.stringify(best)); }catch(e){} }
+    confetti(nb && FG.streak > 1 ? 120 : 60);
+  }else{ FG.streak = 0; buzz(60); }
+  $('fmsg').innerHTML = ok ? '🎉 정답! 딱 맞혔어요' : `아쉬워요! ${hint}`;
+  $('fgInfo').innerHTML = `${FG_LV[FG.lv].name} · ${FG_MODE[FG.mode]}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}`;
+  $('fbtns').innerHTML = `<button class="lbtn" onclick="fgStart()">다음 문제</button>
+    <button class="lbtn" ${grayBtn} onclick="fgMenu()">난이도 선택</button>`;
 }
 
 /* =====================================================
-   거꾸로 가위바위보
+   거꾸로 가위바위보 (콤보 + 점점 빨라지기)
    ===================================================== */
-const RP = { sec:30, lv:2, goal:'', hand:0, ok:0, no:0, end:0, timers:[], raf:0, on:false };
-try{ Object.assign(RP, JSON.parse(localStorage.getItem('rps_opt')||'{}')); }catch(e){}
+const RP = { sec:30, lv:2, goal:'', hand:-1, ok:0, no:0, score:0, combo:0, maxCombo:0, end:0, qEnd:0, qLen:0, timers:[], raf:0, on:false };
+try{ const o = JSON.parse(localStorage.getItem('rps_opt')||'{}'); if(o.sec) RP.sec = o.sec; }catch(e){}
 const RIN = () => $('rpsIn');
 const HANDS = ['✊','✌️','✋'], HNAME = ['바위','가위','보'];
 const beats = (a,b) => (a===0&&b===1)||(a===1&&b===2)||(a===2&&b===0);
@@ -923,103 +1164,211 @@ const SAY = {
   lose: { easy:['져 주세요'],   hard:['이기지도 말고\n비기지도 말아주세요','비기지도 말고\n이기지도 말아주세요'] },
   draw: { easy:['비겨 주세요'], hard:['이기지도 말고\n지지도 말아주세요','지지도 말고\n이기지도 말아주세요'] }
 };
+const LVN = {1:'쉬움',2:'중간',3:'어려움'};
+const RP_SPEED = {1:[4,1.8], 2:[3.5,1.5], 3:[3,1.2]};    // 한 문제 제한 [처음 초, 가장 빠를 때 초]
+const comboMul = c => c >= 10 ? 3 : c >= 5 ? 2 : 1;
 const rpClear = () => { RP.timers.forEach(clearTimeout); RP.timers = []; cancelAnimationFrame(RP.raf); RP.on = false; };
 const rpLater = (fn,ms) => RP.timers.push(setTimeout(fn,ms));
-const rpSave = () => { try{ localStorage.setItem('rps_opt', JSON.stringify({sec:RP.sec, lv:RP.lv})); }catch(e){} };
-function rpBest(){ try{ return JSON.parse(localStorage.getItem('rps_best')||'{}'); }catch(e){ return {}; } }
-const LVN = {1:'쉬움',2:'보통',3:'어려움'};
+const rpSave = () => { try{ localStorage.setItem('rps_opt', JSON.stringify({sec:RP.sec})); }catch(e){} };
+function rpBest(){ try{ return JSON.parse(localStorage.getItem('rps_best2')||'{}'); }catch(e){ return {}; } }
 
-function rpTop(){
-  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
-    <span class="info">${LVN[RP.lv]} · ${RP.sec}초</span></div>`;
+function rpTop(menu){
+  return `<div class="ltop">${homeBtn}<span class="info">${menu ? '' : `${LVN[RP.lv]} · ${RP.sec}초`}</span></div>`;
 }
 
-function rpIntro(){
+function rpMenu(){
   rpClear();
-  const best = rpBest(), key = RP.lv+'_'+RP.sec;
-  const chip = (vals, cur, fn, lab) => `<div class="chips">${vals.map(v=>
-    `<button class="${cur===v?'on':''}" onclick="${fn}(${v})">${lab(v)}</button>`).join('')}</div>`;
-  RIN().innerHTML = `${rpTop()}
+  const best = rpBest(), b = lv => best[lv+'_'+RP.sec];
+  RIN().innerHTML = `${rpTop(true)}
     <h2>거꾸로 가위바위보</h2>
-    <p class="desc">위에 나온 손 모양을 보고<br><b>지시문대로</b> 이기거나, 지거나, 비겨 주세요.<br>제한 시간 동안 몇 개나 맞힐까요?</p>
-    <div class="opts">
-      <div class="opt"><b>난이도</b>${chip([1,2,3], RP.lv, 'rpSetL', v=>LVN[v])}</div>
-      <div class="opt"><b>제한 시간</b>${chip([20,30,60], RP.sec, 'rpSetS', v=>v+'초')}</div>
-      <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[key]!=null?`${best[key]}개 맞힘`:'아직 없어요'}</span></div>
-    </div>
-    <p class="desc" style="font-size:14px;margin-top:6px">쉬움: "이겨 주세요" 같은 지시만<br>보통: 섞어서 · 어려움: "이기지도 말고 지지도 말아주세요" 같은 지시만</p>
-    <div class="sleep">✊✌️✋</div>
-    <button class="lbtn" onclick="rpCount(3)">시작하기</button>`;
+    <p class="desc">지시문대로 이기거나, 지거나, 비겨 주세요.<br>
+      연속으로 맞히면 <b>🔥 콤보 점수</b>, 맞힐수록 <b>점점 빨라져요!</b></p>
+    <div class="opt" style="justify-content:center;gap:12px;margin:0 0 6px"><b>제한 시간</b><div class="chips">${[20,30,60].map(v=>
+      `<button class="${RP.sec===v?'on':''}" onclick="RP.sec=${v};rpSave();rpMenu()">${v}초</button>`).join('')}</div></div>
+    ${lvCards([
+      {cls:'e', ic:'🌱', title:'쉬움',   sub:`"이겨 주세요" 같은 지시${b(1)!=null?` · 최고 ${b(1)}점`:''}`, on:'rpGo(1)'},
+      {cls:'m', ic:'🌿', title:'중간',   sub:`쉬운 지시 + 꼬인 지시${b(2)!=null?` · 최고 ${b(2)}점`:''}`, on:'rpGo(2)'},
+      {cls:'h', ic:'🌳', title:'어려움', sub:`"이기지도 말고…" 꼬인 지시만${b(3)!=null?` · 최고 ${b(3)}점`:''}`, on:'rpGo(3)'}])}
+    <p class="desc" style="font-size:14px;margin-top:10px">🔥 5연속 → 점수 ×2 · 10연속 → 점수 ×3<br>틀리거나 시간이 지나면 콤보가 끊겨요</p>`;
 }
-function rpSetL(v){ RP.lv = v; rpSave(); rpIntro(); }
-function rpSetS(v){ RP.sec = v; rpSave(); rpIntro(); }
+function rpGo(lv){ RP.lv = lv; rpCount(3); }
 
 function rpCount(n){
   rpClear();
-  if(n === 0) return rpGo();
+  if(n === 0) return rpGo2();
   RIN().innerHTML = `${rpTop()}<div class="bigcount">${n}</div>`;
   rpLater(()=>rpCount(n-1), 700);
 }
 
-function rpGo(){
-  RP.ok = 0; RP.no = 0; RP.on = true; RP.end = performance.now() + RP.sec*1000;
+function rpGo2(){
+  Object.assign(RP, { ok:0, no:0, score:0, combo:0, maxCombo:0, on:true, end:performance.now() + RP.sec*1000 });
   RIN().innerHTML = `${rpTop()}
     <div class="bar"><i id="rpBar"></i></div>
-    <div class="rstat"><span>⭕ <span id="rpOk">0</span></span><span>❌ <span id="rpNo">0</span></span></div>
+    <div class="rstat"><span>점수 <b id="rpScore">0</b></span><span>⭕ <span id="rpOk">0</span></span><span>❌ <span id="rpNo">0</span></span></div>
+    <div class="combo" id="rpCombo"></div>
     <h2 id="rpSay"></h2>
     <div class="rcard" id="rpCard"></div>
+    <div class="qbar"><i id="rpQ"></i></div>
     <div class="rhands">${HANDS.map((h,i)=>`<button onclick="rpAns(${i})">${h}<span>${HNAME[i]}</span></button>`).join('')}</div>`;
   rpNext();
-  const tick = () => {
-    if(!RP.on) return;
-    const left = RP.end - performance.now();
-    $('rpBar').style.width = Math.max(0, left/(RP.sec*10)) + '%';
-    if(left <= 0) return rpDone();
-    RP.raf = requestAnimationFrame(tick);
-  };
-  RP.raf = requestAnimationFrame(tick);
+  RP.raf = requestAnimationFrame(rpTick);
+}
+
+function rpTick(){
+  if(!RP.on) return;
+  const now = performance.now(), left = RP.end - now;
+  $('rpBar').style.width = Math.max(0, left/(RP.sec*10)) + '%';
+  const q = Math.max(0, (RP.qEnd - now) / (RP.qLen*10));
+  const qb = $('rpQ'); qb.style.width = q + '%'; qb.style.background = q < 30 ? '#ff6b5e' : '#ffb24c';
+  if(left <= 0) return rpDone();
+  if(now >= RP.qEnd) return rpAns(-1);                // 시간 초과
+  RP.raf = requestAnimationFrame(rpTick);
 }
 
 function rpNext(){
   let goal, hand;
-  do{ goal = ['win','lose','draw'][rnd(3)]; hand = rnd(3); } while(goal===RP.goal && hand===RP.hand);  // 같은 문제 연속 X
+  do{ goal = ['win','lose','draw'][rnd(3)]; hand = rnd(3); } while(goal===RP.goal && hand===RP.hand);
   RP.goal = goal; RP.hand = hand;
   const set = RP.lv===1 ? SAY[goal].easy : RP.lv===3 ? SAY[goal].hard : (rnd(3) ? SAY[goal].hard : SAY[goal].easy);
-  $('rpSay').textContent = set[rnd(set.length)].replace('\\n','\n');
+  $('rpSay').textContent = set[rnd(set.length)];
   const c = $('rpCard'); c.className = 'rcard'; c.innerHTML = HANDS[hand];
+  const [s0, s1] = RP_SPEED[RP.lv];
+  RP.qLen = Math.max(s1, s0 - 0.12*RP.ok);            // 맞힐수록 빨라짐
+  RP.qEnd = performance.now() + RP.qLen*1000;
 }
 
 function rpAns(i){
   if(!RP.on) return;
   const c = RP.hand;
-  const right = RP.goal==='win' ? beats(i,c) : RP.goal==='lose' ? beats(c,i) : i===c;
+  const right = i >= 0 && (RP.goal==='win' ? beats(i,c) : RP.goal==='lose' ? beats(c,i) : i===c);
+  const prevMul = comboMul(RP.combo);
+  if(right){ RP.ok++; RP.combo++; RP.score += comboMul(RP.combo); buzz(20); }
+  else { RP.no++; RP.combo = 0; buzz([40,40,40]); }
+  RP.maxCombo = Math.max(RP.maxCombo, RP.combo);
+  $('rpOk').textContent = RP.ok; $('rpNo').textContent = RP.no; $('rpScore').textContent = RP.score;
+  const cb = $('rpCombo'), mul = comboMul(RP.combo);
+  cb.innerHTML = RP.combo >= 2 ? `🔥 ${RP.combo} 콤보 <b>×${mul}</b>` : '';
+  if(mul !== prevMul && mul > 1){ cb.classList.remove('up'); void cb.offsetWidth; cb.classList.add('up'); buzz([30,30,30,30,60]); }
   const card = $('rpCard');
-  if(right){ RP.ok++; buzz(20); } else { RP.no++; buzz([40,40,40]); }
-  $('rpOk').textContent = RP.ok; $('rpNo').textContent = RP.no;
   card.className = 'rcard ' + (right?'ok':'no');
-  card.innerHTML = HANDS[c] + `<span class="fx">${right?'⭕':'❌'}</span>`;
-  RP.on = false;                                      // 잠깐 결과 보여 주고 다음 문제
-  rpLater(() => { if(performance.now() < RP.end){ RP.on = true; rpNext(); RP.raf = requestAnimationFrame(function t(){
-      if(!RP.on) return; const left = RP.end - performance.now();
-      $('rpBar').style.width = Math.max(0,left/(RP.sec*10))+'%'; if(left<=0) return rpDone(); RP.raf = requestAnimationFrame(t); }); }
-    else rpDone(); }, right ? 250 : 550);
+  card.innerHTML = HANDS[c] + `<span class="fx">${right ? '+'+comboMul(RP.combo) : i<0 ? '⏰' : '❌'}</span>`;
+  RP.on = false;                                      // 잠깐 보여 주고 다음 문제
+  rpLater(() => {
+    if(performance.now() < RP.end){ RP.on = true; rpNext(); RP.raf = requestAnimationFrame(rpTick); }
+    else rpDone();
+  }, right ? 250 : 600);
 }
 
 function rpDone(){
-  rpClear(); buzz([90,70,160]);
-  const best = rpBest(), key = RP.lv+'_'+RP.sec, isBest = RP.ok > (best[key] ?? -1);
-  if(isBest){ best[key] = RP.ok; try{ localStorage.setItem('rps_best', JSON.stringify(best)); }catch(e){} }
+  rpClear(); markPlayed();
+  const best = rpBest(), key = RP.lv+'_'+RP.sec, isBest = RP.score > (best[key] ?? -1);
+  if(isBest){ best[key] = RP.score; try{ localStorage.setItem('rps_best2', JSON.stringify(best)); }catch(e){} }
   const total = RP.ok + RP.no, rate = total ? Math.round(RP.ok/total*100) : 0;
+  buzz([90,70,160]);
+  if(isBest && RP.score) confetti(140); else if(rate >= 80) confetti(60);
   RIN().innerHTML = `${rpTop()}
-    <h2>${isBest && RP.ok ? '🏆 최고 기록!' : '끝!'}</h2>
-    <div class="opts" style="text-align:center;padding:22px 16px">
-      <div style="font-size:54px;font-weight:900;color:#4caf6e">${RP.ok}<span style="font-size:24px;color:#2b2b2b"> 개 맞힘</span></div>
-      <div style="font-size:18px;font-weight:800;margin-top:6px;opacity:.75">틀림 ${RP.no}개 · 정확도 ${rate}%</div>
-      <div style="font-size:16px;font-weight:700;margin-top:10px;opacity:.6">${LVN[RP.lv]} · ${RP.sec}초 최고 기록: ${best[key]}개</div>
+    <h2>${isBest && RP.score ? '🏆 최고 기록!' : '끝!'}</h2>
+    <div class="opts" style="text-align:center;padding:20px 16px">
+      <div style="font-size:54px;font-weight:900;color:#4caf6e">${RP.score}<span style="font-size:24px;color:#2b2b2b"> 점</span></div>
+      <div style="font-size:18px;font-weight:800;margin-top:6px">🔥 최대 콤보 ${RP.maxCombo}</div>
+      <div style="font-size:16px;font-weight:800;margin-top:6px;opacity:.75">맞힘 ${RP.ok} · 틀림 ${RP.no} · 정확도 ${rate}%</div>
+      <div style="font-size:15px;font-weight:700;margin-top:10px;opacity:.6">${LVN[RP.lv]} · ${RP.sec}초 최고 기록: ${best[key]}점</div>
     </div>
     <div class="sleep">${rate>=90?'🥇':rate>=70?'😄':'💪'}</div>
     <button class="lbtn" onclick="rpCount(3)">다시 하기</button>
-    <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="rpIntro()">설정 바꾸기</button>`;
+    <button class="lbtn" ${grayBtn} onclick="rpMenu()">난이도 선택</button>`;
+}
+
+/* =====================================================
+   꽃가루 효과
+   ===================================================== */
+const CF = { parts:[], raf:0, cv:null };
+function confetti(n = 100){
+  if(!CF.cv){
+    CF.cv = document.createElement('canvas'); CF.cv.className = 'confetti';
+    document.body.appendChild(CF.cv);
+  }
+  const cv = CF.cv, dpr = Math.min(devicePixelRatio||1, 2);
+  cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
+  const cols = ['#ff6b5e','#ffb24c','#ffd84d','#4caf6e','#5b86f5','#b779e8','#ff8ac4'];
+  for(let i=0;i<n;i++){
+    const fromLeft = i%2 === 0;
+    CF.parts.push({
+      x: (fromLeft ? 0.05 : 0.95)*innerWidth, y: innerHeight*0.62,
+      vx: (fromLeft ? 1 : -1)*(2 + Math.random()*7), vy: -(9 + Math.random()*9),
+      w: 6+Math.random()*6, h: 8+Math.random()*8, r: Math.random()*6, vr: (Math.random()-.5)*.35,
+      c: cols[rnd(cols.length)], round: Math.random() < .3, life: 0
+    });
+  }
+  if(!CF.raf) CF.raf = requestAnimationFrame(cfTick);
+}
+function cfTick(){
+  const cv = CF.cv, ctx = cv.getContext('2d'), dpr = cv.width/innerWidth;
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,innerWidth,innerHeight);
+  CF.parts = CF.parts.filter(p => p.y < innerHeight+30 && p.life < 260);
+  for(const p of CF.parts){
+    p.life++; p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+    ctx.scale(1, Math.abs(Math.cos(p.life*0.12)) + 0.15);
+    if(p.round){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,7); ctx.fill(); } else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  }
+  if(CF.parts.length) CF.raf = requestAnimationFrame(cfTick);
+  else { CF.raf = 0; ctx.clearRect(0,0,innerWidth,innerHeight); }
+}
+
+/* =====================================================
+   출석 도장 (게임 한 판을 끝내면 그날 도장)
+   ===================================================== */
+const dKey = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function attGet(){ try{ return JSON.parse(localStorage.getItem('attend')||'[]'); }catch(e){ return []; } }
+function attStreak(){
+  const a = new Set(attGet()), d = new Date();
+  if(!a.has(dKey(d))) d.setDate(d.getDate()-1);       // 오늘 아직 안 했으면 어제까지로 계산
+  let n = 0;
+  while(a.has(dKey(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+function markPlayed(){
+  const t = dKey(new Date()), a = attGet();
+  if(a.includes(t)) return;
+  a.push(t);
+  try{ localStorage.setItem('attend', JSON.stringify(a.slice(-800))); }catch(e){}
+  const n = attStreak();
+  setTimeout(() => { toast(`🌸 오늘 출석 도장 쾅!${n>1 ? ` ${n}일 연속!` : ''}`); }, 700);
+  renderAttend();
+}
+function toast(msg){
+  let t = $('toast');
+  if(!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+}
+function renderAttend(){
+  const el = $('attend'); if(!el) return;
+  const a = new Set(attGet()), now = new Date(), n = attStreak();
+  const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay()+6)%7));
+  const days = Array.from({length:7}, (_,i) => { const d = new Date(mon); d.setDate(mon.getDate()+i); return d; });
+  const monthCnt = [...a].filter(k => k.startsWith(dKey(now).slice(0,7))).length;
+  el.innerHTML = `<div class="atop"><b>📅 출석 도장</b><span>${n ? `🔥 ${n}일 연속` : '오늘 한 판 해 볼까요?'} · 이번 달 ${monthCnt}일</span></div>
+    <div class="week">${days.map((d,i) => `<div class="dd ${dKey(d)===dKey(now)?'today':''}">
+      <i>${'월화수목금토일'[i]}</i><span class="${a.has(dKey(d))?'st':''}">${a.has(dKey(d)) ? '🌸' : d.getDate()}</span></div>`).join('')}</div>`;
+}
+let calY, calM;
+function openCal(dy = 0){
+  if(dy === 0){ const n = new Date(); calY = n.getFullYear(); calM = n.getMonth(); }
+  else { calM += dy; if(calM < 0){ calM = 11; calY--; } if(calM > 11){ calM = 0; calY++; } }
+  const a = new Set(attGet()), first = new Date(calY, calM, 1), last = new Date(calY, calM+1, 0).getDate();
+  const blank = (first.getDay()+6)%7, today = dKey(new Date());
+  let cells = '<i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i><i>일</i>' + '<span></span>'.repeat(blank);
+  let cnt = 0;
+  for(let d=1; d<=last; d++){
+    const k = dKey(new Date(calY, calM, d)), on = a.has(k); if(on) cnt++;
+    cells += `<span class="${on?'st':''} ${k===today?'today':''}">${on ? '🌸' : d}</span>`;
+  }
+  $('calBody').innerHTML = `<div class="calnav"><button onclick="openCal(-1)">◀</button><b>${calY}년 ${calM+1}월</b><button onclick="openCal(1)">▶</button></div>
+    <div class="calgrid">${cells}</div>
+    <p class="calsum">이번 달 출석 <b>${cnt}일</b> · 🔥 지금 ${attStreak()}일 연속</p>`;
+  $('calOv').classList.add('show');
 }
 
 /* =====================================================
@@ -1044,6 +1393,7 @@ function route(){
   if(h && h !== '#' && !KNOWN.test(h)){ history.replaceState(null, '', location.pathname + location.search); h = ''; navStack[navStack.length-1] = ''; }
   ltClear();
   $('done').classList.remove('show');
+  $('calOv').classList.remove('show');
   if(h === '#') h = '';
   $('home').classList.toggle('hide', h !== '');
   $('start').classList.toggle('hide', h !== '#word');
@@ -1055,9 +1405,10 @@ function route(){
   const m = h.match(/^#word\/(6|8|10)$/);
   document.querySelector('.sheet').style.display = m ? '' : 'none';
   if(m) setSize(+m[1]);
-  if(h === '#lotto'){ LT.streak = 0; ltIntro(); }
-  if(h === '#frog'){ FG.streak = 0; fgIntro(); }
-  if(h === '#rps') rpIntro();
+  if(h === '') renderAttend();
+  if(h === '#lotto') ltMenu();
+  if(h === '#frog') fgMenu();
+  if(h === '#rps') rpMenu();
   window.scrollTo(0,0);
 }
 // PC 키보드로도 입력
