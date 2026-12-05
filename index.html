@@ -364,6 +364,34 @@
     #lotto h2,#rps h2,#frog h2{margin-top:6px}
     .screen .desc{margin-bottom:8px}
   }
+  /* 길 만들기 */
+  .tline{display:flex;align-items:center;gap:8px;margin:8px 0 0}
+  .tline .bar{flex:1;margin:0}
+  .tline span{font-weight:900;font-size:16px;min-width:38px;text-align:right}
+  .tline.hurt{animation:shake .35s}
+  .tline.hurt span{color:#e8302a}
+  .pen{color:#e8302a}
+  .pad.rock::after{content:'🪨';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(10vw,44px)}
+  .pad.rock{filter:saturate(.6)}
+  .pal.bents{align-items:center;gap:10px;margin-top:8px}
+  .pal.bents .arw{--aw:52px}
+  .pal.bents span{font-size:13px;font-weight:800;opacity:.6}
+  .pal .arw.bent{background:#7a5af5;box-shadow:0 4px 0 #5a3cd6}
+  .arrows.slots .arw{animation:none} .arrows.slots .arw.pop{animation:ballIn .2s ease-out both}
+  .arrows.slots{margin:8px 0 10px;padding:10px 8px;gap:6px;flex-wrap:nowrap}
+  .arw.empty{background:#fff;border:3px dashed #b9c8e8;color:#9fb0d4;font-weight:900;font-size:20px;animation:none}
+  .pad.trail::before{content:attr(data-k);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;height:44%;
+    border-radius:50%;background:rgba(91,134,245,.85);color:#fff;font-weight:900;font-size:min(4.5vw,18px);display:flex;align-items:center;justify-content:center;z-index:2}
+  .pal{display:flex;justify-content:center;gap:14px;margin-top:10px}
+  .pal .arw{--aw:64px;border:0;cursor:pointer;box-shadow:0 4px 0 #3d66d6;animation:none}
+  .pal .arw:active{transform:translateY(3px);box-shadow:0 1px 0 #3d66d6}
+  .palrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .palrow .lbtn{margin-top:12px;padding:13px;font-size:20px}
+  .arrows.mini{background:transparent;box-shadow:none;margin:4px 0 0;padding:0;gap:4px}
+  #frog .answer{font-size:14px;margin-top:6px}
+  .bpond{width:min(100%, calc(100vh - 360px));width:min(100%, calc(100dvh - 360px));min-width:250px}
+  @media (max-height:720px){ .pal .arw{--aw:46px} .pal.bents .arw{--aw:42px} .pal.bents{margin-top:4px} .pal.bents span{display:none}
+    .palrow .lbtn{font-size:17px} #frog .fmsg{margin-top:6px;font-size:16px} .palrow .lbtn{padding:10px;margin-top:8px} .arrows.slots{margin:4px 0 6px;padding:6px} }
 </style>
 </head>
 <body>
@@ -797,6 +825,7 @@ const grayBtn = 'style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a"';
 /* =====================================================
    로또 번호 기억 게임
    ===================================================== */
+const LT_INPUT_SEC = 5;                                 // 번호 입력 제한 시간(초)
 const LT = { count:5, sec:2, mode:'free', stage:1, nums:[], inputs:[], cur:0, phase:'menu', streak:0, timers:[] };
 try{ const o = JSON.parse(localStorage.getItem('lotto_opt')||'{}'); if(o.count) LT.count=o.count; if(o.sec) LT.sec=o.sec; }catch(e){}
 const LT_STAGES = [[3,3],[4,3],[4,2],[5,2],[5,1.5],[6,2],[6,1.5],[6,1],[7,1.5],[7,1]];   // [번호 개수, 보는 시간]
@@ -804,7 +833,7 @@ const ltStageCfg = s => LT_STAGES[Math.min(s, LT_STAGES.length)-1];
 const LIN = () => $('lottoIn');
 const ltColor = n => n<=10?'#f5b800':n<=20?'#4aa8e8':n<=30?'#ff6b5e':n<=40?'#8a8a8a':'#7cc242';
 const ball = (n,cls='',d=0) => `<div class="ball ${cls}" style="background:${ltColor(n)};animation-delay:${d}ms">${n}</div>`;
-const ltClear = () => { LT.timers.forEach(clearTimeout); LT.timers = []; };
+const ltClear = () => { LT.timers.forEach(clearTimeout); LT.timers = []; cancelAnimationFrame(LT.raf); };
 const ltLater = (fn,ms) => LT.timers.push(setTimeout(fn,ms));
 function ltBest(){ try{ return JSON.parse(localStorage.getItem('lotto_best')||'{}'); }catch(e){ return {}; } }
 function ltSetBest(b){ try{ localStorage.setItem('lotto_best', JSON.stringify(b)); }catch(e){} }
@@ -822,7 +851,7 @@ function ltMenu(){
   const best = ltBest();
   LIN().innerHTML = `${ltTop()}
     <h2>로또 번호 기억하기</h2>
-    <p class="desc">꿈에 조상님이 1등 번호를 알려 주셨어요!<br>잠깐 보고 외운 뒤 맞혀 보세요.</p>
+    <p class="desc">꿈에 조상님이 1등 번호를 알려 주셨어요!<br>잠깐 보고 외운 뒤 <b>5초 안에</b> 입력해 보세요.</p>
     ${lvCards([
       {cls:'e', ic:'🌱', title:'쉬움',   sub:'번호 4개 · 3초 동안 보기', on:'ltFree(4,3)'},
       {cls:'m', ic:'🌿', title:'중간',   sub:'번호 5개 · 2초 동안 보기', on:'ltFree(5,2)'},
@@ -868,13 +897,14 @@ function ltShow(){
     <div class="sleep">😴💭</div>`;
   const bar = $('ltBar');
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.style.transition = `width ${LT.sec}s linear`; bar.style.width = '0%'; }));
-  ltLater(ltInput, LT.sec*1000 + LT.count*60);
+  ltLater(() => { LT.inEnd = performance.now() + LT_INPUT_SEC*1000; LT.timedOut = false; ltInput(); LT.raf = requestAnimationFrame(ltInTick); }, LT.sec*1000 + LT.count*60);
 }
 
 function ltInput(){
   LT.phase = 'input'; buzz(40);
   const full = LT.inputs.every(v=>v!=='');
-  LIN().innerHTML = `${ltTop()}<h2 style="font-size:clamp(22px,6.5vw,30px)">꿈에서 본 숫자를 입력하세요.</h2>
+  LIN().innerHTML = `${ltTop()}<div class="tline"><div class="bar"><i id="ltT"></i></div><span id="ltTs"></span></div>
+    <h2 style="font-size:clamp(22px,6.5vw,30px)">꿈에서 본 숫자를 입력하세요.</h2>
     <div class="balls" id="ltSlots">${LT.inputs.map((v,i)=>
       `<div class="slot ${i===LT.cur?'cur':''}" onclick="LT.cur=${i};ltInput()">${v}</div>`).join('')}</div>
     <div class="keypad">
@@ -882,8 +912,22 @@ function ltInput(){
       <button onclick="ltKey('back')">←</button><button onclick="ltKey('0')">0</button><button class="nx" onclick="ltKey('next')">다음 ▶</button>
     </div>
     <button class="lbtn" ${full?'':'disabled'} onclick="ltCheck()">정답 확인</button>`;
+  if(LT.inEnd) ltInDraw();
 }
 
+function ltInDraw(){
+  const left = Math.max(0, LT.inEnd - performance.now()), bar = $('ltT');
+  if(!bar) return left;
+  bar.style.width = left/(LT_INPUT_SEC*10) + '%';
+  bar.style.background = left < 2000 ? '#ff6b5e' : '#ff8a4c';
+  $('ltTs').textContent = Math.ceil(left/1000) + '초';
+  return left;
+}
+function ltInTick(){
+  if(LT.phase !== 'input') return;
+  if(ltInDraw() <= 0){ LT.timedOut = true; return ltCheck(); }
+  LT.raf = requestAnimationFrame(ltInTick);
+}
 function ltNope(){ const el = document.querySelectorAll('.slot')[LT.cur]; if(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } buzz(25); }
 
 function ltKey(k){
@@ -912,7 +956,8 @@ function ltRank(hit, n){
 }
 
 function ltCheck(){
-  LT.phase = 'result';
+  if(LT.phase !== 'input') return;
+  LT.phase = 'result'; cancelAnimationFrame(LT.raf);
   const left = LT.nums.slice();
   const ok = LT.inputs.map(v => { const i = left.indexOf(+v); if(i>=0){ left.splice(i,1); return true; } return false; });
   const hit = ok.filter(Boolean).length, all = hit === LT.count;
@@ -947,6 +992,7 @@ function ltCheck(){
       <button class="lbtn" ${grayBtn} onclick="ltMenu()">난이도 선택</button>`;
   }
   LIN().innerHTML = `${ltTop()}<h2>${title}</h2>
+    ${LT.timedOut ? '<div class="res" style="color:#e8302a;font-size:18px">⏰ 시간 초과!</div>' : ''}
     <div class="res rank${R.rank}">${R.text}<small>${LT.count}개 중 ${hit}개 맞힘</small></div>
     <div class="balls">${LT.inputs.map((v,i)=>`<div class="slot ${ok[i]?'ok':'no'}">${v}<span class="mk">${ok[i]?'✅':'❌'}</span></div>`).join('')}</div>
     ${all?'':`<div class="answer">꿈에서 본 번호<div class="balls">${LT.nums.map((n,i)=>ball(n,'sm',i*50)).join('')}</div></div>`}
@@ -958,13 +1004,17 @@ function ltCheck(){
    개구리 길 찾기
    ===================================================== */
 const FG_LV = { e:{n:3,bent:false,name:'쉬움'}, m:{n:5,bent:false,name:'중간'}, h:{n:6,bent:true,name:'어려움'} };
-const FG_MODE = { basic:'기본', memo:'외우기', pick:'화살표 고르기' };
+const FG_MODE = { basic:'기본', memo:'외우기', build:'길 만들기' };
+const FG_TIME = { e:5, m:10, h:15 };                  // 길 만들기 제한 시간(초)
+const FG_ANS  = { e:3, m:5, h:10 };                   // 기본·외우기: 도착 연잎을 누르는 제한 시간(초)
+const FG_MEMO = 3;                                     // 외우기: 화살표 보여 주는 시간(초)
+const FG_BUILD = { e:{bent:[0,0], rock:0}, m:{bent:[1,1], rock:1}, h:{bent:[2,3], rock:2} };   // 길 만들기: 꺾인 화살표 수, 돌 수                 // 길 만들기 제한 시간(초)
 const FG = { lv:'e', mode:'basic', n:3, bent:false, steps:[], start:0, end:0, path:[], opts:[], ans:0, streak:0, busy:false, timers:[] };
 try{ const o = JSON.parse(localStorage.getItem('frog_opt')||'{}'); if(FG_MODE[o.mode]) FG.mode = o.mode; }catch(e){}
 const FIN = () => $('frogIn');
 const FS = 5;                                          // 5×5 연잎
 const DV = { U:[0,-1], D:[0,1], L:[-1,0], R:[1,0] };
-const fgClear = () => { FG.timers.forEach(clearTimeout); FG.timers = []; };
+const fgClear = () => { FG.timers.forEach(clearTimeout); FG.timers = []; cancelAnimationFrame(FG.raf); };
 const fgLater = (fn,ms) => FG.timers.push(setTimeout(fn,ms));
 const fgSave = () => { try{ localStorage.setItem('frog_opt', JSON.stringify({mode:FG.mode})); }catch(e){} };
 function fgBest(){ try{ return JSON.parse(localStorage.getItem('frog_best2')||'{}'); }catch(e){ return {}; } }
@@ -986,48 +1036,51 @@ function arrowSVG(m){
   return `<svg viewBox="0 0 24 24"><polyline ${W} points="${pts.map(p=>p.join(',')).join(' ')}"/><polyline ${W} points="${head}"/></svg>`;
 }
 const fgMoves = () => ['U','D','L','R'].concat(FG.bent ? ['UL','UR','DL','DR','LU','LD','RU','RD'] : []);
-function fgPath(start, steps){
+function fgPath(start, steps, rocks = FG.rocks || []){
   let x = start%FS, y = Math.floor(start/FS); const p = [start];
   for(const m of steps) for(const c of m){
     x += DV[c][0]; y += DV[c][1];
     if(x<0||y<0||x>=FS||y>=FS) return null;
+    if(rocks.includes(y*FS+x)) return null;           // 🪨 돌 칸은 못 감
     p.push(y*FS+x);
   }
   return p;
 }
-function fgDistract(){
-  const moves = fgMoves(), out = [], seen = new Set([FG.steps.join()]);
-  for(let t=0; t<600 && out.length<2; t++){
-    const s = FG.steps.slice();
-    s[rnd(s.length)] = moves[rnd(moves.length)];
-    if(t > 300) s[rnd(s.length)] = moves[rnd(moves.length)];
-    const p = fgPath(FG.start, s);
-    if(!p || p[p.length-1] === FG.end || seen.has(s.join())) continue;
-    seen.add(s.join()); out.push(s);
-  }
-  return out;
-}
+const BENTS = ['UL','UR','DL','DR','LU','LD','RU','RD'];
 function fgMake(){
-  const moves = fgMoves();
-  for(let tries=0; tries<500; tries++){
+  FG.rocks = [];
+  const build = FG.mode === 'build', cfg = FG_BUILD[FG.lv];
+  const moves = build ? ['U','D','L','R'] : fgMoves();
+  for(let tries=0; tries<1500; tries++){
     let x = rnd(FS), y = rnd(FS);
     const start = y*FS+x, steps = [];
+    const nb = build ? cfg.bent[0] + rnd(cfg.bent[1]-cfg.bent[0]+1) : 0;
+    const bentAt = shuffle(Array.from({length:FG.n},(_,i)=>i)).slice(0, nb);
     let ok = true;
     for(let k=0; k<FG.n; k++){
-      const cand = shuffle(moves.slice()).filter(m => fgPath(y*FS+x, [m]));
+      const cand = shuffle((bentAt.includes(k) ? BENTS : moves).slice()).filter(m => fgPath(y*FS+x, [m]));
       if(!cand.length){ ok=false; break; }
       const m = cand[0]; steps.push(m);
       for(const c of m){ x+=DV[c][0]; y+=DV[c][1]; }
     }
     const end = y*FS+x;
     if(!ok || end === start) continue;
-    Object.assign(FG, {steps, start, end, path:fgPath(start, steps)});
-    if(FG.mode === 'pick'){
-      const d = fgDistract();
-      if(d.length < 2) continue;
-      FG.opts = shuffle([steps, ...d]);
-      FG.ans = FG.opts.indexOf(steps);
+    const path = fgPath(start, steps);
+    const rocks = [];
+    for(let rk=0; build && rk<cfg.rock; rk++){
+      // 돌: 출발·도착·정답 길이 아닌 칸 중에서, 출발~도착 사이 칸을 우선
+      const r0 = Math.min(Math.floor(start/FS), Math.floor(end/FS)), r1 = Math.max(Math.floor(start/FS), Math.floor(end/FS));
+      const c0 = Math.min(start%FS, end%FS), c1 = Math.max(start%FS, end%FS);
+      const free = Array.from({length:FS*FS},(_,i)=>i).filter(i => !path.includes(i) && !rocks.includes(i));
+      const mid = free.filter(i => { const r = Math.floor(i/FS), c = i%FS; return r>=r0 && r<=r1 && c>=c0 && c<=c1; });
+      const pickFrom = mid.length ? mid : free.filter(i => path.some(q => Math.abs(q%FS - i%FS) + Math.abs(Math.floor(q/FS) - Math.floor(i/FS)) === 1));
+      if(!pickFrom.length) break;
+      rocks.push(pickFrom[rnd(pickFrom.length)]);
     }
+    if(build && rocks.length < cfg.rock) continue;
+    FG.rocks = rocks;
+    FG.bentKeys = BENTS.filter(b => steps.includes(b));
+    Object.assign(FG, {steps, start, end, path});
     return;
   }
 }
@@ -1039,11 +1092,11 @@ function fgTop(){
 
 function fgMenu(){
   fgClear(); FG.busy = null; FG.streak = 0;
-  const best = fgBest(), b = lv => best[FG.mode+'_'+lv];
+  const best = fgBest(), b = lv => best[FG.mode+'_'+lv], bd = FG.mode === 'build';
   const how = {
     basic:'위쪽 화살표 순서대로 가면<br><b>마지막에 도착할 연잎</b>을 눌러 보세요!',
-    memo:'화살표가 <b>3초 뒤에 사라져요.</b><br>잘 외워 두었다가 도착할 연잎을 눌러 보세요!',
-    pick:'🌸 꽃이 핀 연잎까지 가려면<br><b>어떤 화살표 순서</b>로 가야 할까요?'
+    memo:'화살표가 <b>3초 뒤에 사라져요.</b> (보라 막대)<br>잘 외워 두었다가 도착할 연잎을 눌러 보세요!',
+    build:'🌸 꽃이 핀 연잎까지 화살표를 눌러<br><b>개구리를 직접 움직여 보세요!</b><br>정해진 개수를 딱 맞게 · 틀리면 처음 자리로!<br>중간부터는 🪨 돌을 피해 가야 해요'
   }[FG.mode];
   FIN().innerHTML = `${fgTop()}
     <h2>개구리 길 찾기</h2>
@@ -1051,43 +1104,68 @@ function fgMenu(){
       `<button class="${FG.mode===k?'on':''}" onclick="FG.mode='${k}';fgSave();fgMenu()">${v}</button>`).join('')}</div>
     <p class="desc">${how}</p>
     ${lvCards([
-      {cls:'e', ic:'🌱', title:'쉬움',   sub:`화살표 3개 · 한 칸씩${b('e')?` · 최고 연속 ${b('e')}`:''}`, on:"fgGo('e')"},
-      {cls:'m', ic:'🌿', title:'중간',   sub:`화살표 5개 · 한 칸씩${b('m')?` · 최고 연속 ${b('m')}`:''}`, on:"fgGo('m')"},
-      {cls:'h', ic:'🌳', title:'어려움', sub:`화살표 6개 · 꺾인 화살표${b('h')?` · 최고 연속 ${b('h')}`:''}`, on:"fgGo('h')"}])}
-    <div class="legend"><div class="arw">${arrowSVG('R')}</div> 한 칸 &nbsp;&nbsp;<div class="arw">${arrowSVG('UL')}</div> 위로 한 칸 → 왼쪽 한 칸</div>`;
+      {cls:'e', ic:'🌱', title:'쉬움',   sub:`화살표 3개 · ${bd ? FG_TIME.e+'초' : '한 칸씩 · '+FG_ANS.e+'초'}${b('e')?` · 최고 연속 ${b('e')}`:''}`, on:"fgGo('e')"},
+      {cls:'m', ic:'🌿', title:'중간',   sub:`화살표 5개 · ${bd ? '꺾임 1 · 🪨 1개 · '+FG_TIME.m+'초' : '한 칸씩 · '+FG_ANS.m+'초'}${b('m')?` · 최고 연속 ${b('m')}`:''}`, on:"fgGo('m')"},
+      {cls:'h', ic:'🌳', title:'어려움', sub:`화살표 6개 · ${bd ? '꺾임 2~3 · 🪨 2개 · '+FG_TIME.h+'초' : '꺾인 화살표 · '+FG_ANS.h+'초'}${b('h')?` · 최고 연속 ${b('h')}`:''}`, on:"fgGo('h')"}])}
+    ${`<div class="legend"><div class="arw">${arrowSVG('R')}</div> 한 칸 &nbsp;&nbsp;<div class="arw">${arrowSVG('UL')}</div> 위로 한 칸 → 왼쪽 한 칸</div>`}`;
 }
-function fgGo(lv){ FG.lv = lv; FG.n = FG_LV[lv].n; FG.bent = FG_LV[lv].bent; FG.streak = 0; fgStart(); }
+function fgGo(lv){ FG.lv = lv; FG.n = FG_LV[lv].n; FG.bent = FG.mode === 'build' ? false : FG_LV[lv].bent; FG.streak = 0; FG.round = 0; fgStart(); }
 
 function fgPos(i){ return `left:${(i%FS)*20}%;top:${Math.floor(i/FS)*20}%`; }
 const arwRow = (steps, d=60) => steps.map((m,i)=>`<div class="arw" style="animation-delay:${i*d}ms">${arrowSVG(m)}</div>`).join('');
 
 function fgStart(){
-  fgClear(); fgMake();
-  const pick = FG.mode === 'pick', memo = FG.mode === 'memo';
+  fgClear(); FG.done = false;
+  fgMake();
+  if(FG.mode === 'build') return fgBuildStart();
+  const memo = FG.mode === 'memo';
   FG.busy = memo;                                     // 외우기: 화살표가 사라질 때까지 못 누름
   const aw = FG.n <= 5 ? 50 : 44;
   FIN().innerHTML = `${fgTop()}
-    ${pick ? '' : `<div class="arrows" id="fArr" style="--aw:${aw}px">${arwRow(FG.steps)}</div>`}
-    ${memo ? `<div class="bar" style="margin:-6px 20px 10px"><i id="fBar"></i></div>` : ''}
+    <div class="arrows" id="fArr" style="--aw:${aw}px">${arwRow(FG.steps)}</div>
+    <div class="tline" style="margin:-6px 0 8px"><div class="bar"><i id="fT"></i></div><span id="fTs"></span></div>
     <div class="pond">
       <div class="pads">${Array.from({length:FS*FS},(_,i)=>
-        `<div class="pad ${pick && i===FG.end ? 'target' : ''}" ${pick ? '' : `onclick="fgPick(${i})"`}></div>`).join('')}</div>
+        `<div class="pad" onclick="fgPick(${i})"></div>`).join('')}</div>
       <div class="frogc" id="frogC" style="${fgPos(FG.start)}">🐸</div>
     </div>
-    <div class="fmsg" id="fmsg">${pick ? '🌸 연잎까지 가는 화살표를 골라 보세요' : memo ? '화살표를 외우세요! 👀' : '도착할 연잎을 눌러 보세요'}</div>
-    ${pick ? `<div class="fopts">${FG.opts.map((s,i)=>
-      `<button class="arrows opt" style="--aw:${FG.n<=5?40:36}px" onclick="fgChoose(${i})">${arwRow(s,30)}</button>`).join('')}</div>` : ''}
+    <div class="fmsg" id="fmsg">${memo ? '화살표를 외우세요! 👀' : '도착할 연잎을 눌러 보세요'}</div>
     <div id="fbtns" style="margin-top:auto"></div>`;
   if(memo){
-    const bar = $('fBar');
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.style.transition = 'width 3s linear'; bar.style.width = '0%'; }));
-    fgLater(() => {
+    fgTimer(FG_MEMO, () => {                           // 외우는 시간(보라) → 끝나면 답하는 시간
       document.querySelectorAll('#fArr .arw').forEach(a => { a.classList.add('hid'); a.dataset.svg = a.innerHTML; a.innerHTML = '?'; });
-      bar.parentNode.style.visibility = 'hidden';
       $('fmsg').textContent = '도착할 연잎을 눌러 보세요';
       FG.busy = false; buzz(30);
-    }, 3000);
-  }
+      fgTimer(FG_ANS[FG.lv], fgPickTimeUp);
+    }, '#9b7af0');
+  }else fgTimer(FG_ANS[FG.lv], fgPickTimeUp);
+}
+function fgPickTimeUp(){
+  if(FG.busy) return;
+  FG.busy = true;
+  const arws = [...document.querySelectorAll('#fArr .arw')];
+  arws.forEach(a => { if(a.dataset.svg){ a.innerHTML = a.dataset.svg; a.classList.remove('hid'); } });
+  $('fmsg').textContent = '⏰ 시간 끝! 개구리가 가 볼게요…';
+  fgRun(FG.steps, arws, () => {
+    document.querySelectorAll('.pad')[FG.end].classList.add('goal');
+    fgResult(false, '⏰ 시간이 다 됐어요. <span style="color:#2fb36a">초록색</span> 연잎이 정답이에요');
+  });
+}
+
+/* 공통 제한 시간 막대 (#fT, #fTs) */
+function fgTimer(sec, onEnd, color = '#5b86f5'){
+  cancelAnimationFrame(FG.raf);
+  FG.tLen = sec; FG.tEnd = performance.now() + sec*1000;
+  const tick = () => {
+    const left = FG.tEnd - performance.now(), bar = $('fT');
+    if(!bar) return;
+    bar.style.width = Math.max(0, left/(FG.tLen*10)) + '%';
+    $('fTs').textContent = Math.max(0, Math.ceil(left/1000)) + '초';
+    bar.style.background = left < Math.min(3000, sec*400) ? '#ff6b5e' : color;
+    if(left <= 0) return onEnd();
+    FG.raf = requestAnimationFrame(tick);
+  };
+  FG.raf = requestAnimationFrame(tick);
 }
 
 /* 화살표를 하나씩 따라 개구리가 깡충깡충 */
@@ -1108,7 +1186,7 @@ function fgRun(steps, arws, done){
 
 function fgPick(i){
   if(FG.busy) return;
-  FG.busy = true;
+  FG.busy = true; cancelAnimationFrame(FG.raf);
   const pads = document.querySelectorAll('.pad');
   const arws = [...document.querySelectorAll('#fArr .arw')];
   arws.forEach(a => { if(a.dataset.svg){ a.innerHTML = a.dataset.svg; a.classList.remove('hid'); } });   // 외우기: 정답 공개
@@ -1122,21 +1200,105 @@ function fgPick(i){
   });
 }
 
-function fgChoose(i){
-  if(FG.busy) return;
+/* ----- 길 만들기: 화살표를 눌러 🌸까지 가는 길을 완성 ----- */
+function fgBuildStart(){
+  FG.build = []; FG.busy = false; FG.tries = 0;
+  const aw = FG.n <= 5 ? 46 : 42;
+  FIN().innerHTML = `${fgTop()}
+    <div class="tline"><div class="bar"><i id="fT"></i></div><span id="fTs"></span></div>
+    <div class="arrows slots" id="fSlots" style="--aw:${aw}px"></div>
+    <div class="pond bpond">
+      <div class="pads">${Array.from({length:FS*FS},(_,i)=>`<div class="pad ${i===FG.end?'target':''} ${FG.rocks.includes(i)?'rock':''}"></div>`).join('')}</div>
+      <div class="frogc" id="frogC" style="${fgPos(FG.start)}">🐸</div>
+    </div>
+    <div class="fmsg" id="fmsg"></div>
+    <div id="fpad">
+      <div class="pal">${['L','U','D','R'].map(m=>`<button class="arw" onclick="fgAdd('${m}')">${arrowSVG(m)}</button>`).join('')}</div>
+      ${FG.bentKeys.length ? `<div class="pal bents">${FG.bentKeys.map(m=>`<button class="arw bent" onclick="fgAdd('${m}')">${arrowSVG(m)}</button>`).join('')}<span>꺾인 화살표 = 두 칸</span></div>` : ''}
+      <div class="palrow"><button class="lbtn" ${grayBtn} onclick="fgDel()">⌫ 취소</button>
+        <button class="lbtn" ${grayBtn} onclick="fgReset()">↺ 처음부터</button></div>
+    </div>
+    <div id="fbtns" style="margin-top:auto"></div>`;
+  fgBuildDraw();
+  fgTimer(FG_TIME[FG.lv], fgTimeUp);
+}
+function fgBuildDraw(){
+  const n = FG.n, b = FG.build;
+  $('fSlots').innerHTML = Array.from({length:n},(_,i)=> b[i]
+    ? `<div class="arw ${i===b.length-1 && FG.justAdded ? 'pop' : ''}">${arrowSVG(b[i])}</div>` : `<div class="arw empty">${i===b.length?'?':''}</div>`).join('');
+  FG.justAdded = false;
+  const pads = document.querySelectorAll('.pad'), path = fgPath(FG.start, b) || [FG.start];
+  pads.forEach(p => { p.classList.remove('trail'); p.removeAttribute('data-k'); });
+  path.slice(1).forEach((idx,k) => { pads[idx].classList.add('trail'); pads[idx].dataset.k = k+1; });
+  if(b.length < n) $('fmsg').innerHTML = `🌸까지 화살표 <b>${n}개</b>로 가 보세요 (${b.length}/${n})`;
+}
+function fgAdd(m){
+  if(FG.busy || FG.build.length >= FG.n) return;
+  if(!fgPath(FG.start, [...FG.build, m])){
+    $('fmsg').innerHTML = fgPath(FG.start, [...FG.build, m], []) ? '쿵! 🪨 돌이 있어서 못 가요' : '앗! 연못 밖으로 나가요 💦'; buzz(40);
+    const r = document.querySelector('.pad.rock'); if(r && fgPath(FG.start, [...FG.build, m], [])){ r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
+    const s = $('fSlots'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake');
+    return;
+  }
+  FG.build.push(m); FG.justAdded = true; buzz(10); fgBuildDraw();
+  const p = fgPath(FG.start, FG.build);
+  if(m.length > 1){ FG.busy = true; fgHopTo(p.at(-2)); fgLater(() => { fgHopTo(p.at(-1)); FG.busy = false; if(FG.build.length === FG.n) fgBuildCheck(); }, 260); return; }
+  fgHopTo(p.at(-1));
+  if(FG.build.length === FG.n) fgBuildCheck();
+}
+function fgHopTo(idx){
+  const frog = $('frogC');
+  frog.style.cssText = fgPos(idx); frog.classList.remove('hop'); void frog.offsetWidth; frog.classList.add('hop');
+}
+function fgDel(){
+  if(FG.busy || !FG.build.length) return;
+  FG.build.pop(); fgBuildDraw();
+  fgHopTo(fgPath(FG.start, FG.build).at(-1));
+}
+function fgReset(){
+  if(FG.busy || !FG.build.length) return;
+  FG.build = []; fgBuildDraw(); fgHopTo(FG.start);
+}
+/* 다 채우면 바로 판정: 🌸면 성공, 아니면 처음 위치로 */
+function fgBuildCheck(){
   FG.busy = true;
-  const rows = document.querySelectorAll('.fopts .opt');
-  rows[i].classList.add('chosen');
-  $('fmsg').textContent = '개구리가 출발해요…';
-  fgRun(FG.opts[i], [...rows[i].querySelectorAll('.arw')], () => {
-    const ok = i === FG.ans;
-    rows[FG.ans].classList.add('right');
-    if(!ok) rows[i].classList.add('wrong');
-    fgResult(ok, '<span style="color:#2fb36a">초록색 테두리</span>가 정답이에요');
-  });
+  const end = fgPath(FG.start, FG.build).at(-1);
+  if(end === FG.end){
+    fgLater(() => {
+      cancelAnimationFrame(FG.raf);
+      $('fpad').style.display = 'none';
+      document.querySelectorAll('.pad.trail').forEach(p => p.classList.remove('trail'));
+      document.querySelectorAll('.pad')[FG.end].classList.add('goal');
+      const left = Math.max(0, Math.ceil((FG.tEnd - performance.now())/1000));
+      fgResult(true, '', `🎉 도착! ${FG.tries ? `${FG.tries+1}번 만에` : '한 번에'} 성공 · ${left}초 남음`);
+    }, 350);
+    return;
+  }
+  FG.tries++;
+  buzz([60,50,60]);
+  const pad = document.querySelectorAll('.pad')[end];
+  pad.classList.add('pick');
+  $('fmsg').innerHTML = `<b class="pen">🌸가 아니에요!</b>`;
+  fgLater(() => {
+    if(FG.done) return;                            // 그사이 시간이 끝났으면 그대로
+    pad.classList.remove('pick');
+    FG.build = []; fgBuildDraw(); fgHopTo(FG.start);
+    $('fmsg').innerHTML = `처음 자리로 돌아왔어요. 다시! (${FG.tries}번 틀림)`;
+    FG.busy = false;
+  }, 900);
+}
+function fgTimeUp(){
+  if(FG.done) return;
+  FG.busy = true; fgClear();
+  $('fTs').textContent = '0초';
+  document.querySelectorAll('.pad.trail,.pad.pick').forEach(p => p.classList.remove('trail','pick'));
+  $('fpad').style.display = 'none';
+  document.querySelectorAll('.pad')[FG.end].classList.add('goal');
+  fgResult(false, `⏰ 시간이 다 됐어요.<div class="answer">이런 길이 있어요<div class="arrows mini" style="--aw:30px">${arwRow(FG.steps,0)}</div></div>`);
 }
 
-function fgResult(ok, hint){
+function fgResult(ok, hint, okMsg){
+  FG.done = true;
   markPlayed();
   const best = fgBest(), key = FG.mode+'_'+FG.lv;
   if(ok){
@@ -1145,7 +1307,7 @@ function fgResult(ok, hint){
     if(nb){ best[key] = FG.streak; try{ localStorage.setItem('frog_best2', JSON.stringify(best)); }catch(e){} }
     confetti(nb && FG.streak > 1 ? 120 : 60);
   }else{ FG.streak = 0; buzz(60); }
-  $('fmsg').innerHTML = ok ? '🎉 정답! 딱 맞혔어요' : `아쉬워요! ${hint}`;
+  $('fmsg').innerHTML = ok ? (okMsg || '🎉 정답! 딱 맞혔어요') : `아쉬워요! ${hint}`;
   $('fgInfo').innerHTML = `${FG_LV[FG.lv].name} · ${FG_MODE[FG.mode]}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}`;
   $('fbtns').innerHTML = `<button class="lbtn" onclick="fgStart()">다음 문제</button>
     <button class="lbtn" ${grayBtn} onclick="fgMenu()">난이도 선택</button>`;
