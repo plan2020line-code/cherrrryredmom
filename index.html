@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fdf3e1">
-<title>낱말 찾기</title>
+<title>두뇌 놀이터</title>
 <style>
   :root{
     --bg:#fdf3e1; --paper:#fffaf0; --ink:#4a2e1a; --line:#b8893c; --accent:#f3a43b;
@@ -133,10 +133,127 @@
   .size.m{border-color:#f6c48a}
   .size.h{border-color:#f39b8b;box-shadow:0 4px 0 #f6cdc4}
   .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:6px 10px}
+
+  /* ===== 공통 화면 ===== */
+  .screen{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;
+    padding:max(14px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+  .screen.hide,.start.hide{display:none}
+  .homebtn{border:2px solid var(--line);background:var(--paper);border-radius:12px;font-size:20px;
+    width:44px;height:40px;cursor:pointer;line-height:1;padding:0}
+  .start .homebtn{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px}
+  .name{position:relative}
+  .name .homebtn{position:absolute;left:0;top:-2px;width:40px;height:34px;font-size:18px}
+
+  /* ===== 홈 ===== */
+  #home .inner{max-width:440px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+  #home .logo{text-align:center;font-size:60px}
+  #home h1{text-align:center;font-size:40px;margin:4px 0 2px}
+  #home p.lead{text-align:center;margin:0 0 26px;font-size:17px;font-weight:700;opacity:.75}
+  .game{display:flex;align-items:center;gap:16px;width:100%;margin-bottom:14px;border:3px solid #f6c48a;background:var(--paper);
+    border-radius:22px;padding:18px 20px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;box-shadow:0 5px 0 #f0d3a8}
+  .game:active{transform:translateY(3px);box-shadow:0 2px 0 #f0d3a8}
+  .game .ic{font-size:50px;flex:0 0 auto}
+  .game b{display:block;font-size:27px}
+  .game span{font-size:15px;font-weight:700;opacity:.75}
+  .game.lotto{border-color:#8fb7ff;box-shadow:0 5px 0 #c9dbff}
+
+  /* ===== 로또 ===== */
+  #lotto{background:#f4f4f4;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#2b2b2b}
+  #lotto .inner{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  .ltop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ltop .info{font-weight:800;font-size:15px;opacity:.75}
+  #lotto h2{text-align:center;font-size:clamp(26px,8vw,38px);margin:14px 0 6px;font-weight:900}
+  #lotto .desc{text-align:center;font-size:16px;line-height:1.55;margin:0 0 14px;opacity:.85}
+  .balls{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 16px;margin:14px auto;max-width:330px;min-height:180px;align-content:center}
+  .ball{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+    font-size:38px;font-weight:900;box-shadow:4px 6px 10px rgba(0,0,0,.18);text-shadow:0 1px 2px rgba(0,0,0,.2);animation:ballIn .25s ease-out both}
+  @keyframes ballIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .ball.sm{width:52px;height:52px;font-size:22px;box-shadow:2px 3px 6px rgba(0,0,0,.15)}
+  .slot{width:84px;height:84px;border-radius:50%;background:#fff;border:5px solid #fff;box-shadow:4px 6px 12px rgba(0,0,0,.12),inset 0 0 0 2px #eee;
+    display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;cursor:pointer;position:relative;color:#2b2b2b}
+  .slot.cur{background:#fff3c4;border-color:#ffe48a}
+  .slot.ok{border-color:#3cb371}
+  .slot.no{border-color:#e8302a;color:#bbb}
+  .slot .mk{position:absolute;right:-6px;top:-6px;font-size:24px}
+  .bar{height:10px;border-radius:99px;background:#e2e2e2;overflow:hidden;margin:8px 20px 0}
+  .bar i{display:block;height:100%;background:#ff8a4c;width:100%}
+  .sleep{text-align:center;font-size:70px;margin-top:auto;padding-top:10px}
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:12px}
+  .keypad button{height:62px;border:0;border-radius:14px;background:#fff;font:inherit;font-size:28px;font-weight:700;color:#2b2b2b;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);cursor:pointer}
+  .keypad button:active{background:#ffe9a8}
+  .keypad .nx{font-size:20px;background:#fff7dc}
+  .lbtn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:22px;font-weight:900;color:#fff;
+    background:#ff8a4c;cursor:pointer;margin-top:10px;box-shadow:0 4px 0 #e06a2c}
+  .lbtn:disabled{background:#cfcfcf;box-shadow:0 4px 0 #b5b5b5}
+  .lbtn.sub{background:#5b8cff;box-shadow:0 4px 0 #3d6ee0}
+  .opts{background:#fff;border-radius:18px;padding:14px 16px;margin:4px 0 6px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+  .opt b{font-size:17px;white-space:nowrap}
+  .chips{display:flex;gap:6px}
+  .chips button{border:2px solid #ddd;background:#fff;border-radius:12px;font:inherit;font-size:18px;font-weight:800;
+    min-width:46px;height:42px;cursor:pointer;color:#444}
+  .chips button.on{border-color:#ff8a4c;background:#ff8a4c;color:#fff}
+  .res{text-align:center;font-size:22px;font-weight:900;margin:6px 0}
+  .answer{text-align:center;font-size:15px;font-weight:700;opacity:.7;margin-top:8px}
+  .answer .balls{min-height:0;gap:8px;margin:8px auto}
+  .shake{animation:shake .3s}
+  @media (max-width:400px){ .chips{gap:4px} .chips button{min-width:38px;height:40px;font-size:16px;padding:0 4px} }
+
+  /* ===== 개구리 길 찾기 ===== */
+  #frog{background:#e3f1fc;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#24323d}
+  #frog .inner{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  #frog h2{text-align:center;font-size:clamp(24px,7.5vw,34px);margin:14px 0 6px;font-weight:900}
+  #frog .desc{text-align:center;font-size:16px;line-height:1.55;margin:0 0 14px;opacity:.85}
+  .arrows{background:#fff;border-radius:22px;padding:14px 10px;margin:10px 0 14px;display:flex;flex-wrap:wrap;
+    justify-content:center;gap:8px;box-shadow:0 2px 10px rgba(40,90,140,.08)}
+  .arw{width:var(--aw,52px);height:var(--aw,52px);border-radius:50%;background:#5b86f5;display:flex;align-items:center;
+    justify-content:center;position:relative;animation:ballIn .25s ease-out both}
+  .arw svg{width:62%;height:62%}
+  .arw.now{background:#ff8a4c}
+  .arw.done{opacity:.35}
+  .pond{position:relative;width:100%;aspect-ratio:1/1;margin:0 auto}
+  .pads{position:absolute;inset:0;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr)}
+  .pad{margin:6%;border-radius:50%;cursor:pointer;position:relative;
+    background:repeating-conic-gradient(from 10deg,rgba(255,255,255,.35) 0 2deg,transparent 2deg 40deg),
+      radial-gradient(circle at 45% 40%,#e8efb0,#d2e08f 70%,#c3d27a);
+    box-shadow:0 5px 0 #b7c66d,0 9px 12px rgba(60,120,160,.18)}
+  .pad:active{filter:brightness(.95)}
+  .pad.pick{box-shadow:0 0 0 5px #e8302a,0 5px 0 #b7c66d}
+  .pad.goal{box-shadow:0 0 0 5px #2fb36a,0 5px 0 #b7c66d}
+  .frogc{position:absolute;width:20%;height:20%;display:flex;align-items:center;justify-content:center;font-size:min(13vw,58px);
+    transition:left .28s ease,top .28s ease;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2));z-index:10}
+  .frogc.hop{animation:hop .28s ease}
+  @keyframes hop{50%{transform:translateY(-22%) scale(1.08)}}
+  .fmsg{text-align:center;font-size:20px;font-weight:900;min-height:30px;margin:10px 0 0}
+  #frog .opts{background:#fff}
+  #frog .chips button.on{border-color:#5b86f5;background:#5b86f5}
+  #frog .lbtn{background:#5b86f5;box-shadow:0 4px 0 #3d66d6}
+  #frog .lbtn.sub{background:#2fb36a;box-shadow:0 4px 0 #22924f}
+  .legend{display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;font-weight:700;opacity:.8;flex-wrap:wrap}
+  .legend .arw{--aw:34px;animation:none}
+  @media (max-height:700px){ .arw{--aw:44px} }
+
+  @media (max-height:700px){ .ball,.slot{width:74px;height:74px;font-size:33px} .keypad button{height:54px} .sleep{font-size:54px} }
 </style>
 </head>
 <body>
-<div class="start" id="start">
+<div class="screen" id="home">
+  <div class="inner">
+    <div class="logo">🧠</div>
+    <h1>두뇌 놀이터</h1>
+    <p class="lead">하고 싶은 놀이를 골라 주세요</p>
+    <button class="game" onclick="location.hash='#word'"><span class="ic">🔎</span><div><b>낱말 찾기</b><span>숨어 있는 낱말을 찾아요</span></div></button>
+    <button class="game lotto" onclick="location.hash='#lotto'"><span class="ic">🎱</span><div><b>로또 번호 기억</b><span>2초 동안 본 번호를 맞혀요</span></div></button>
+    <button class="game" style="border-color:#8fd3a0;box-shadow:0 5px 0 #c6ebcf" onclick="location.hash='#frog'"><span class="ic">🐸</span><div><b>개구리 길 찾기</b><span>화살표대로 가면 어디에 도착할까요?</span></div></button>
+  </div>
+</div>
+
+<div class="screen hide" id="frog"><div class="inner" id="frogIn"></div></div>
+<div class="screen hide" id="lotto"><div class="inner" id="lottoIn"></div></div>
+
+<div class="start hide" id="start">
+  <button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
   <div class="logo">🔎📝</div>
   <h1>낱말 찾기</h1>
   <p>판 크기를 골라 주세요</p>
@@ -149,7 +266,7 @@
 
 <div class="sheet">
   <header>
-    <div class="name">반 이름: <input id="who" maxlength="12"></div>
+    <div class="name"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>반 이름: <input id="who" maxlength="12"></div>
     <span class="deco l" id="decoL">🐟</span><span class="deco r" id="decoR">🍩</span>
     <h1>[ <span id="title">간식 찾기</span> ]</h1>
     <p class="sub" id="sub">맛있는 간식을 찾아보세요.</p>
@@ -468,17 +585,292 @@ function setSize(n){
   $('gridwrap').style.setProperty('--n', n);
   $('list').style.setProperty('--cols', n/2);
   $('sizeBtn').textContent = `${n}×${n}`;
-  $('start').classList.add('hide');
   let saved = cat; try{ saved = localStorage.getItem('ws_cat') || cat; }catch(e){}
   setCat(CATS[saved] ? saved : 'snack');
 }
-document.querySelectorAll('.size').forEach(b => b.onclick = () => setSize(+b.dataset.n));
+document.querySelectorAll('.size').forEach(b => b.onclick = () => { location.hash = '#word/' + b.dataset.n; });
 document.querySelectorAll('.mini').forEach(m => {
   const n = +m.dataset.n;
   m.style.gridTemplateColumns = `repeat(${n},1fr)`;
   m.innerHTML = '<i></i>'.repeat(n*n);
 });
-$('sizeBtn').onclick = () => { $('done').classList.remove('show'); $('start').classList.remove('hide'); };
+$('sizeBtn').onclick = () => { location.hash = '#word'; };
+
+/* =====================================================
+   로또 번호 기억 게임
+   ===================================================== */
+const LT = { count:5, sec:2, nums:[], inputs:[], cur:0, phase:'intro', streak:0, timers:[] };
+try{ Object.assign(LT, JSON.parse(localStorage.getItem('lotto_opt')||'{}')); }catch(e){}
+const LIN = () => $('lottoIn');
+const ltColor = n => n<=10?'#f5b800':n<=20?'#4aa8e8':n<=30?'#ff6b5e':n<=40?'#8a8a8a':'#7cc242';
+const ball = (n,cls='',d=0) => `<div class="ball ${cls}" style="background:${ltColor(n)};animation-delay:${d}ms">${n}</div>`;
+const ltClear = () => { LT.timers.forEach(clearTimeout); LT.timers = []; };
+const ltLater = (fn,ms) => LT.timers.push(setTimeout(fn,ms));
+function ltBest(){ try{ return JSON.parse(localStorage.getItem('lotto_best')||'{}'); }catch(e){ return {}; } }
+function ltSaveOpt(){ try{ localStorage.setItem('lotto_opt', JSON.stringify({count:LT.count, sec:LT.sec})); }catch(e){} }
+
+function ltTop(){
+  return `<div class="ltop"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
+    <span class="info">번호 ${LT.count}개 · ${LT.sec}초${LT.streak?` · 🔥 연속 ${LT.streak}번`:''}</span></div>`;
+}
+
+function ltIntro(){
+  ltClear(); LT.phase = 'intro';
+  const best = ltBest();
+  const chip = (key, vals, unit) => `<div class="chips">${vals.map(v=>
+    `<button class="${LT[key]===v?'on':''}" onclick="LT.${key}=${v};ltSaveOpt();ltIntro()">${v}${unit}</button>`).join('')}</div>`;
+  LIN().innerHTML = `${ltTop()}
+    <h2>로또 번호 기억하기</h2>
+    <p class="desc">꿈에 조상님이 이번 주 1등 번호를 알려 주셨어요!<br>
+      <b>${LT.sec}초</b> 동안 번호를 외운 뒤 맞혀 보세요.</p>
+    <div class="opts">
+      <div class="opt"><b>번호 개수</b>${chip('count',[3,4,5,6,7],'')}</div>
+      <div class="opt"><b>보는 시간</b>${chip('sec',[1,2,3,5],'초')}</div>
+      <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[LT.count]?`${LT.count}개 · 연속 ${best[LT.count]}번 성공`:'아직 없어요'}</span></div>
+    </div>
+    <div class="sleep">😴💭</div>
+    <button class="lbtn" onclick="ltStart()">시작하기</button>`;
+}
+
+function ltStart(){
+  ltClear();
+  const pool = Array.from({length:45},(_,i)=>i+1);
+  LT.nums = shuffle(pool).slice(0, LT.count);
+  LT.inputs = Array(LT.count).fill(''); LT.cur = 0;
+  LT.phase = 'ready';
+  LIN().innerHTML = `${ltTop()}<h2>준비하세요…</h2><div class="balls"></div><div class="sleep">😴💤</div>`;
+  ltLater(ltShow, 900);
+}
+
+function ltShow(){
+  LT.phase = 'show';
+  LIN().innerHTML = `${ltTop()}<h2>번호를 기억하세요!</h2>
+    <div class="balls">${LT.nums.map((n,i)=>ball(n,'',i*60)).join('')}</div>
+    <div class="bar"><i id="ltBar"></i></div>
+    <div class="sleep">😴💭</div>`;
+  const bar = $('ltBar');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ bar.style.transition = `width ${LT.sec}s linear`; bar.style.width = '0%'; }));
+  ltLater(ltInput, LT.sec*1000 + LT.count*60);
+}
+
+function ltInput(){
+  LT.phase = 'input'; buzz(40);
+  const full = LT.inputs.every(v=>v!=='');
+  LIN().innerHTML = `${ltTop()}<h2 style="font-size:clamp(22px,6.5vw,30px)">꿈에서 본 숫자를 입력하세요.</h2>
+    <div class="balls" id="ltSlots">${LT.inputs.map((v,i)=>
+      `<div class="slot ${i===LT.cur?'cur':''}" onclick="LT.cur=${i};ltInput()">${v}</div>`).join('')}</div>
+    <div class="keypad">
+      ${[1,2,3,4,5,6,7,8,9].map(d=>`<button onclick="ltKey('${d}')">${d}</button>`).join('')}
+      <button onclick="ltKey('back')">←</button><button onclick="ltKey('0')">0</button><button class="nx" onclick="ltKey('next')">다음 ▶</button>
+    </div>
+    <button class="lbtn" ${full?'':'disabled'} onclick="ltCheck()">정답 확인</button>`;
+}
+
+function ltNope(){ const el = document.querySelectorAll('.slot')[LT.cur]; if(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } buzz(25); }
+
+function ltKey(k){
+  if(LT.phase !== 'input') return;
+  const v = LT.inputs[LT.cur], last = LT.count-1;
+  if(k === 'back'){
+    if(v) LT.inputs[LT.cur] = v.slice(0,-1);
+    else if(LT.cur > 0){ LT.cur--; LT.inputs[LT.cur] = LT.inputs[LT.cur].slice(0,-1); }
+  }else if(k === 'next'){
+    if(v && LT.cur < last) LT.cur++;
+  }else{
+    if(v.length >= 2){ if(LT.cur < last){ LT.cur++; return ltKey(k); } return ltNope(); }
+    const nv = v + k;
+    if(nv === '0' || +nv > 45) return ltNope();          // 1~45만
+    LT.inputs[LT.cur] = nv;
+    // 두 자리가 됐거나, 5~9처럼 뒤에 더 붙을 수 없는 숫자면 다음 칸으로
+    if((nv.length === 2 || +nv >= 5) && LT.cur < last) LT.cur++;
+  }
+  ltInput();
+}
+
+function ltCheck(){
+  LT.phase = 'result';
+  const left = LT.nums.slice();
+  const ok = LT.inputs.map(v => { const i = left.indexOf(+v); if(i>=0){ left.splice(i,1); return true; } return false; });
+  const hit = ok.filter(Boolean).length, all = hit === LT.count;
+  let msg;
+  if(all){
+    LT.streak++; buzz([90,70,90,70,160]);
+    const best = ltBest();
+    if(LT.streak > (best[LT.count]||0)){ best[LT.count] = LT.streak; try{ localStorage.setItem('lotto_best', JSON.stringify(best)); }catch(e){} }
+    msg = `🎉 1등 당첨! ${LT.count}개 모두 맞혔어요`;
+  }else{
+    LT.streak = 0; buzz(60);
+    msg = hit ? `${LT.count}개 중 ${hit}개 맞혔어요` : `아쉬워요, 다시 해 볼까요?`;
+  }
+  LIN().innerHTML = `${ltTop()}<h2>${all?'대박!':'결과'}</h2>
+    <div class="res">${msg}</div>
+    <div class="balls">${LT.inputs.map((v,i)=>`<div class="slot ${ok[i]?'ok':'no'}">${v}<span class="mk">${ok[i]?'✅':'❌'}</span></div>`).join('')}</div>
+    ${all?'':`<div class="answer">꿈에서 본 번호<div class="balls">${LT.nums.map((n,i)=>ball(n,'sm',i*50)).join('')}</div></div>`}
+    <div style="margin-top:auto">
+      ${all && LT.count<7 ? `<button class="lbtn sub" onclick="LT.count++;ltSaveOpt();ltStart()">한 개 더! (${LT.count+1}개 도전)</button>`:''}
+      <button class="lbtn" onclick="ltStart()">${all?'같은 개수로 계속':'다시 하기'}</button>
+      <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="ltIntro()">설정 바꾸기</button>
+    </div>`;
+}
+
+/* =====================================================
+   개구리 길 찾기
+   ===================================================== */
+const FG = { n:4, bent:false, steps:[], start:0, end:0, path:[], streak:0, busy:false, timers:[] };
+try{ Object.assign(FG, JSON.parse(localStorage.getItem('frog_opt')||'{}')); }catch(e){}
+const FIN = () => $('frogIn');
+const FS = 5;                                          // 5×5 연잎
+const DV = { U:[0,-1], D:[0,1], L:[-1,0], R:[1,0] };
+const fgClear = () => { FG.timers.forEach(clearTimeout); FG.timers = []; };
+const fgLater = (fn,ms) => FG.timers.push(setTimeout(fn,ms));
+const fgSave = () => { try{ localStorage.setItem('frog_opt', JSON.stringify({n:FG.n, bent:FG.bent})); }catch(e){} };
+function fgBest(){ try{ return JSON.parse(localStorage.getItem('frog_best')||'{}'); }catch(e){ return {}; } }
+
+/* 화살표 그림: 'U' 같은 한 방향 = 한 칸, 'UL' 같은 꺾인 화살표 = 위로 한 칸 → 왼쪽으로 한 칸 */
+function arrowSVG(m){
+  const W = 'stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const d2 = DV[m[m.length-1]];
+  let pts;
+  if(m.length === 1){
+    pts = [[12-7*d2[0],12-7*d2[1]],[12+7*d2[0],12+7*d2[1]]];
+  }else{
+    const d1 = DV[m[0]];
+    const C = [12+3*d1[0]-3*d2[0], 12+3*d1[1]-3*d2[1]];
+    pts = [[C[0]-9*d1[0],C[1]-9*d1[1]], C, [C[0]+9*d2[0],C[1]+9*d2[1]]];
+  }
+  const E = pts[pts.length-1], px = -d2[1], py = d2[0];
+  const head = `${E[0]-4.5*d2[0]+4.5*px},${E[1]-4.5*d2[1]+4.5*py} ${E[0]},${E[1]} ${E[0]-4.5*d2[0]-4.5*px},${E[1]-4.5*d2[1]-4.5*py}`;
+  return `<svg viewBox="0 0 24 24"><polyline ${W} points="${pts.map(p=>p.join(',')).join(' ')}"/><polyline ${W} points="${head}"/></svg>`;
+}
+
+function fgMake(){
+  const moves = ['U','D','L','R'];
+  if(FG.bent) ['UL','UR','DL','DR','LU','LD','RU','RD'].forEach(m=>moves.push(m));
+  for(let tries=0; tries<500; tries++){
+    let x = rnd(FS), y = rnd(FS);
+    const start = y*FS+x, steps = [], path = [start];
+    let ok = true;
+    for(let k=0; k<FG.n; k++){
+      const cand = shuffle(moves.slice()).filter(m => {
+        let cx=x, cy=y;
+        for(const c of m){ cx+=DV[c][0]; cy+=DV[c][1]; if(cx<0||cy<0||cx>=FS||cy>=FS) return false; }
+        return true;
+      });
+      if(!cand.length){ ok=false; break; }
+      const m = cand[0]; steps.push(m);
+      for(const c of m){ x+=DV[c][0]; y+=DV[c][1]; path.push(y*FS+x); }
+    }
+    const end = y*FS+x;
+    if(ok && end !== start){ Object.assign(FG, {steps, start, end, path}); return; }
+  }
+}
+
+function fgTop(){
+  return `<div class="ltop"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
+    <span class="info">화살표 ${FG.n}개${FG.bent?' · 꺾임':''}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}</span></div>`;
+}
+
+function fgIntro(){
+  fgClear(); FG.busy = false;
+  const best = fgBest(), key = FG.n + (FG.bent?'b':'');
+  const chip = (vals, cur, fn, lab=v=>v) => `<div class="chips">${vals.map(v=>
+    `<button class="${cur===v?'on':''}" onclick="${fn}(${JSON.stringify(v)})">${lab(v)}</button>`).join('')}</div>`;
+  FIN().innerHTML = `${fgTop()}
+    <h2>개구리 길 찾기</h2>
+    <p class="desc">개구리가 위쪽 화살표 순서대로 연잎을 건너가요.<br>
+      <b>마지막에 도착할 연잎</b>을 눌러 보세요!</p>
+    <div class="opts">
+      <div class="opt"><b>화살표 개수</b>${chip([3,4,5,6,8], FG.n, 'fgSetN')}</div>
+      <div class="opt"><b>꺾인 화살표</b>${chip([false,true], FG.bent, 'fgSetB', v=>v?'켜기':'끄기')}</div>
+      <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[key]?`연속 ${best[key]}번 성공`:'아직 없어요'}</span></div>
+    </div>
+    <div class="legend"><div class="arw">${arrowSVG('R')}</div> 한 칸
+      ${FG.bent?`&nbsp;&nbsp;<div class="arw">${arrowSVG('UL')}</div> 위로 한 칸 → 왼쪽 한 칸`:''}</div>
+    <div class="sleep">🐸</div>
+    <button class="lbtn" onclick="fgStart()">시작하기</button>`;
+}
+function fgSetN(v){ FG.n = v; fgSave(); fgIntro(); }
+function fgSetB(v){ FG.bent = v; fgSave(); fgIntro(); }
+
+function fgPos(i){ return `left:${(i%FS)*20}%;top:${Math.floor(i/FS)*20}%`; }
+
+function fgStart(){
+  fgClear(); fgMake(); FG.busy = false;
+  const aw = FG.n <= 6 ? 52 : 44;
+  FIN().innerHTML = `${fgTop()}
+    <div class="arrows" style="--aw:${aw}px">${FG.steps.map((m,i)=>`<div class="arw" style="animation-delay:${i*60}ms">${arrowSVG(m)}</div>`).join('')}</div>
+    <div class="pond">
+      <div class="pads">${Array.from({length:FS*FS},(_,i)=>`<div class="pad ${i===FG.start?'start':''}" onclick="fgPick(${i})"></div>`).join('')}</div>
+      <div class="frogc" id="frogC" style="${fgPos(FG.start)}">🐸</div>
+    </div>
+    <div class="fmsg" id="fmsg">도착할 연잎을 눌러 보세요</div>
+    <div id="fbtns" style="margin-top:auto"></div>`;
+}
+
+function fgPick(i){
+  if(FG.busy) return;
+  FG.busy = true;
+  const pads = document.querySelectorAll('.pad'), arws = document.querySelectorAll('.arw');
+  pads[i].classList.add('pick');
+  const frog = $('frogC');
+  $('fmsg').textContent = '개구리가 출발해요…';
+  // 화살표 하나씩 따라 이동
+  let t = 300, k = 1;
+  FG.steps.forEach((m, si) => {
+    fgLater(() => { arws.forEach((a,j)=>{ a.classList.toggle('now', j===si); a.classList.toggle('done', j<si); }); }, t);
+    for(const _ of m){
+      const idx = FG.path[k++];
+      fgLater(() => { frog.style.cssText = fgPos(idx); frog.classList.remove('hop'); void frog.offsetWidth; frog.classList.add('hop'); }, t);
+      t += 380;
+    }
+    t += 120;
+  });
+  fgLater(() => {
+    arws.forEach(a=>{ a.classList.remove('now'); a.classList.add('done'); });
+    const ok = i === FG.end;
+    pads[FG.end].classList.add('goal');
+    if(ok){ pads[i].classList.remove('pick'); FG.streak++; buzz([90,70,160]);
+      const best = fgBest(), key = FG.n + (FG.bent?'b':'');
+      if(FG.streak > (best[key]||0)){ best[key] = FG.streak; try{ localStorage.setItem('frog_best', JSON.stringify(best)); }catch(e){} }
+    } else { FG.streak = 0; buzz(60); }
+    $('fmsg').innerHTML = ok ? '🎉 정답! 딱 맞혔어요' : '아쉬워요! <span style="color:#2fb36a">초록색</span> 연잎이 정답이에요';
+    document.querySelector('#frog .info').innerHTML = `화살표 ${FG.n}개${FG.bent?' · 꺾임':''}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}`;
+    $('fbtns').innerHTML = `
+      ${ok && FG.n<8 && FG.streak%3===0 ? `<button class="lbtn sub" onclick="FG.n=${FG.n===6?8:FG.n+1};fgSave();fgStart()">화살표 늘리기! (${FG.n===6?8:FG.n+1}개 도전)</button>`:''}
+      <button class="lbtn" onclick="fgStart()">다음 문제</button>
+      <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="fgIntro()">설정 바꾸기</button>`;
+  }, t + 200);
+}
+
+/* =====================================================
+   화면 이동 (#주소로 관리 → 폰 뒤로가기 지원)
+   ===================================================== */
+function route(){
+  const h = location.hash;
+  ltClear();
+  $('done').classList.remove('show');
+  $('home').classList.toggle('hide', !(h==='' || h==='#'));
+  $('start').classList.toggle('hide', h !== '#word');
+  $('lotto').classList.toggle('hide', h !== '#lotto');
+  $('frog').classList.toggle('hide', h !== '#frog');
+  fgClear();
+  const m = h.match(/^#word\/(6|8|10)$/);
+  document.querySelector('.sheet').style.display = m ? '' : 'none';
+  if(m) setSize(+m[1]);
+  if(h === '#lotto'){ LT.streak = 0; ltIntro(); }
+  if(h === '#frog'){ FG.streak = 0; fgIntro(); }
+  window.scrollTo(0,0);
+}
+// PC 키보드로도 입력
+document.addEventListener('keydown', e => {
+  if(LT.phase !== 'input' || location.hash !== '#lotto') return;
+  if(/^[0-9]$/.test(e.key)) ltKey(e.key);
+  else if(e.key === 'Backspace') ltKey('back');
+  else if(e.key === 'Enter'){ LT.inputs.every(v=>v!=='') ? ltCheck() : ltKey('next'); }
+  else if(e.key === 'ArrowRight' || e.key === 'Tab'){ e.preventDefault(); ltKey('next'); }
+});
+window.addEventListener('hashchange', route);
+route();
 </script>
 </body>
 </html>
