@@ -45,13 +45,13 @@
 
   .board{background:var(--paper);border:3px solid #f6c48a;border-radius:18px;padding:10px;
     box-shadow:0 0 0 6px #fde3bf inset}
-  .gridwrap{position:relative;width:100%;aspect-ratio:1/1;border:2px solid var(--line)}
-  #grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr)}
+  .gridwrap{position:relative;width:100%;aspect-ratio:1/1;border:2px solid var(--line);container-type:inline-size;--n:10}
+  #grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr)}
   .cell{display:flex;align-items:center;justify-content:center;border-right:1.5px solid var(--line);
-    border-bottom:1.5px solid var(--line);background:#fff;font-size:clamp(17px,5.2vw,30px);font-weight:800;
+    border-bottom:1.5px solid var(--line);background:#fff;font-size:calc(60cqw / var(--n));font-weight:800;
     cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .12s;position:relative;z-index:1}
-  .cell:nth-child(10n){border-right:0}
-  .cell:nth-child(n+91){border-bottom:0}
+  .cell.lc{border-right:0}
+  .cell.lr{border-bottom:0}
   .cell.found{background:var(--fc,#ffe9c7)}
   .cell.sel{background:var(--sel)!important;transform:scale(.94);border-radius:8px}
   .cell.bad{animation:shake .3s}
@@ -63,15 +63,16 @@
   .words{margin-top:14px;border:2px dashed #f0c070;border-radius:16px;padding:22px 8px 10px;position:relative;background:#fffdf6}
   .words .label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:#fde6a8;
     border-radius:999px;padding:4px 18px;font-weight:800;font-size:17px;white-space:nowrap}
-  #list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}
+  #list{display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:8px 4px}
   .w{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 0 6px}
   .w .em{font-size:clamp(32px,9vw,48px);line-height:1.15}
   .w .t{font-size:clamp(14px,3.8vw,18px);font-weight:800;margin-top:2px;white-space:nowrap}
   .w.got .em,.w.got .t{opacity:.55}
-  .w .circle{position:absolute;inset:-2px 4%;border:4px solid var(--red);border-radius:50%;
-    transform:rotate(-8deg);display:none}
+  .w .circle{position:absolute;left:50%;top:50%;width:min(98%,86px);aspect-ratio:1/1;border:4px solid var(--red);
+    border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);display:none}
   .w.got .circle{display:block;animation:draw .4s ease-out}
-  @keyframes draw{from{transform:rotate(-8deg) scale(1.4);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
+  @keyframes draw{from{transform:translate(-50%,-50%) rotate(-8deg) scale(1.4);opacity:0}
+    to{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
 
   .overlay{position:fixed;inset:0;background:rgba(60,35,10,.45);display:none;align-items:center;justify-content:center;z-index:10}
   .overlay.show{display:flex}
@@ -99,19 +100,53 @@
     .board{padding:6px;border-radius:14px;box-shadow:0 0 0 4px #fde3bf inset}
     /* 세로 공간이 모자라면 판을 줄여서 한 화면에 다 보이게 */
     .gridwrap{max-width:calc(100dvh - 365px);margin:0 auto}
-    .cell{font-size:min(21px,5.6vw)}
     .words{margin-top:15px;padding:16px 2px 4px;border-radius:12px}
     .words .label{font-size:14px;top:-13px;padding:3px 14px}
     #list{gap:0 2px}
     .w{padding:2px 0 4px}
     .w .em{font-size:30px}
     .w .t{font-size:13px}
-    .w .circle{border-width:3px;inset:-1px 2%}
+    .w .circle{border-width:3px;width:min(98%,74px)}
     .modal{padding:22px 24px}
+    .start h1{font-size:34px}
+    .size{padding:14px 16px;gap:14px}
+    .size .mini{width:58px;height:58px}
+    .size b{font-size:24px}
   }
+
+  /* ===== 시작 화면 ===== */
+  .start{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;padding:20px 18px calc(20px + env(safe-area-inset-bottom));overflow:auto}
+  .start.hide{display:none}
+  .start .logo{font-size:52px;letter-spacing:6px}
+  .start h1{font-size:42px;margin:6px 0 2px}
+  .start p{margin:0 0 22px;font-size:17px;font-weight:700;opacity:.8}
+  .sizes{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}
+  .size{display:flex;align-items:center;gap:18px;border:3px solid #f6c48a;background:var(--paper);border-radius:20px;
+    padding:16px 20px;cursor:pointer;font:inherit;color:var(--ink);text-align:left;box-shadow:0 4px 0 #f0d3a8}
+  .size:active{transform:translateY(3px);box-shadow:0 1px 0 #f0d3a8}
+  .size .mini{width:66px;height:66px;flex:0 0 auto;display:grid;border:2px solid var(--line);background:#fff;border-radius:6px;overflow:hidden}
+  .size .mini i{border-right:1px solid #e6c48d;border-bottom:1px solid #e6c48d}
+  .size b{display:block;font-size:28px}
+  .size span{font-size:15px;font-weight:700;opacity:.75}
+  .size.e{border-color:#9fd38b;box-shadow:0 4px 0 #cbe8bf}
+  .size.m{border-color:#f6c48a}
+  .size.h{border-color:#f39b8b;box-shadow:0 4px 0 #f6cdc4}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:6px 10px}
 </style>
 </head>
 <body>
+<div class="start" id="start">
+  <div class="logo">🔎📝</div>
+  <h1>낱말 찾기</h1>
+  <p>판 크기를 골라 주세요</p>
+  <div class="sizes">
+    <button class="size e" data-n="6"><div class="mini" data-n="6"></div><div><b>6 × 6</b><span>쉬움 · 단어 6개 · 글자 크게</span></div></button>
+    <button class="size m" data-n="8"><div class="mini" data-n="8"></div><div><b>8 × 8</b><span>보통 · 단어 8개</span></div></button>
+    <button class="size h" data-n="10"><div class="mini" data-n="10"></div><div><b>10 × 10</b><span>어려움 · 단어 10개</span></div></button>
+  </div>
+</div>
+
 <div class="sheet">
   <header>
     <div class="name">반 이름: <input id="who" maxlength="12"></div>
@@ -124,7 +159,7 @@
 
   <div class="status">
     <span id="sel"></span>
-    <span><span id="count">0 / 10</span>&nbsp;&nbsp;<button class="btn" id="newBtn">새 문제</button></span>
+    <span><span id="count">0 / 10</span>&nbsp;&nbsp;<button class="btn ghost" id="sizeBtn">10×10</button> <button class="btn" id="newBtn">새 문제</button></span>
   </div>
 
   <div class="board">
@@ -202,7 +237,7 @@ const CATS = {
     ['슈바이처','🩺'],['고흐','🌻'],['장보고','⚓']]}
 };
 
-const N = 10, COUNT = 10;
+let N = 10, COUNT = 10;   // 판 크기·단어 수 (시작 화면에서 정함)
 const DIRS = [[0,1],[1,0],[1,1],[-1,1]];   // →, ↓, ↘, ↗ (모두 왼쪽→오른쪽 / 위→아래로 읽음)
 const COLORS = ['#ffd6d6','#d6ecff','#dff5d2','#fbe2ff','#fff0b8','#d9f4f1','#ffe1c4','#e4e0ff','#f6f0c8','#ffd9ec'];
 
@@ -280,7 +315,7 @@ function renderGrid(){
   const el = $('grid'); el.innerHTML = '';
   grid.forEach((ch,i)=>{
     const d = document.createElement('div');
-    d.className = 'cell'; d.textContent = ch; d.dataset.i = i;
+    d.className = 'cell' + (i%N===N-1 ? ' lc' : '') + (i>=N*(N-1) ? ' lr' : ''); d.textContent = ch; d.dataset.i = i;
     d.addEventListener('pointerdown', e => { e.preventDefault(); dragging = true; lastCell = i; tap(i); });
     el.appendChild(d);
   });
@@ -371,9 +406,10 @@ function markFound(w, cells){
   const p = document.createElement('div'); p.className='pill';
   // 가운데 점 + 길이 + 회전각으로 그려서 대각선도 처리
   const dx = c1-c0, dy = r1-r0;
-  const len = Math.hypot(dx, dy)*10 + 10 - 1.2;      // % (판이 정사각형)
-  const thick = 10 - 1.2;
-  const cx = (c0+c1+1)*5, cy = (r0+r1+1)*5;
+  const u = 100/N, gap = u*0.12;                      // 한 칸 = u% (판이 정사각형)
+  const len = Math.hypot(dx, dy)*u + u - gap;
+  const thick = u - gap;
+  const cx = (c0+c1+1)*u/2, cy = (r0+r1+1)*u/2;
   p.style.width  = `${len}%`;
   p.style.height = `${thick}%`;
   p.style.left   = `${cx - len/2}%`;
@@ -426,8 +462,23 @@ $('againBtn').onclick = () => { $('done').classList.remove('show'); newGame(); }
 try{ $('who').value = localStorage.getItem('ws_who') || ''; }catch(e){}
 $('who').addEventListener('input', e => { try{ localStorage.setItem('ws_who', e.target.value); }catch(_){} });
 
-let saved = 'snack'; try{ saved = localStorage.getItem('ws_cat') || 'snack'; }catch(e){}
-setCat(CATS[saved] ? saved : 'snack');
+/* 판 크기 */
+function setSize(n){
+  N = n; COUNT = n;                                   // 6×6→6개, 8×8→8개, 10×10→10개
+  $('gridwrap').style.setProperty('--n', n);
+  $('list').style.setProperty('--cols', n/2);
+  $('sizeBtn').textContent = `${n}×${n}`;
+  $('start').classList.add('hide');
+  let saved = cat; try{ saved = localStorage.getItem('ws_cat') || cat; }catch(e){}
+  setCat(CATS[saved] ? saved : 'snack');
+}
+document.querySelectorAll('.size').forEach(b => b.onclick = () => setSize(+b.dataset.n));
+document.querySelectorAll('.mini').forEach(m => {
+  const n = +m.dataset.n;
+  m.style.gridTemplateColumns = `repeat(${n},1fr)`;
+  m.innerHTML = '<i></i>'.repeat(n*n);
+});
+$('sizeBtn').onclick = () => { $('done').classList.remove('show'); $('start').classList.remove('hide'); };
 </script>
 </body>
 </html>
