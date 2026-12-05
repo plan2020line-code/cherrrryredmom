@@ -825,10 +825,10 @@ const grayBtn = 'style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a"';
 /* =====================================================
    로또 번호 기억 게임
    ===================================================== */
-const LT_INPUT_SEC = 5;                                 // 번호 입력 제한 시간(초)
+const LT_INPUT_SEC = 10;                                // 번호 입력 제한 시간(초)
 const LT = { count:5, sec:2, mode:'free', stage:1, nums:[], inputs:[], cur:0, phase:'menu', streak:0, timers:[] };
 try{ const o = JSON.parse(localStorage.getItem('lotto_opt')||'{}'); if(o.count) LT.count=o.count; if(o.sec) LT.sec=o.sec; }catch(e){}
-const LT_STAGES = [[3,3],[4,3],[4,2],[5,2],[5,1.5],[6,2],[6,1.5],[6,1],[7,1.5],[7,1]];   // [번호 개수, 보는 시간]
+const LT_STAGES = [[3,4],[4,4],[4,3],[5,3],[5,2.5],[6,3],[6,2.5],[6,2],[7,2.5],[7,2]];   // [번호 개수, 보는 시간]
 const ltStageCfg = s => LT_STAGES[Math.min(s, LT_STAGES.length)-1];
 const LIN = () => $('lottoIn');
 const ltColor = n => n<=10?'#f5b800':n<=20?'#4aa8e8':n<=30?'#ff6b5e':n<=40?'#8a8a8a':'#7cc242';
@@ -851,11 +851,11 @@ function ltMenu(){
   const best = ltBest();
   LIN().innerHTML = `${ltTop()}
     <h2>로또 번호 기억하기</h2>
-    <p class="desc">꿈에 조상님이 1등 번호를 알려 주셨어요!<br>잠깐 보고 외운 뒤 <b>5초 안에</b> 입력해 보세요.</p>
+    <p class="desc">꿈에 조상님이 1등 번호를 알려 주셨어요!<br>잠깐 보고 외운 뒤 <b>10초 안에</b> 입력해 보세요.</p>
     ${lvCards([
-      {cls:'e', ic:'🌱', title:'쉬움',   sub:'번호 4개 · 3초 동안 보기', on:'ltFree(4,3)'},
-      {cls:'m', ic:'🌿', title:'중간',   sub:'번호 5개 · 2초 동안 보기', on:'ltFree(5,2)'},
-      {cls:'h', ic:'🌳', title:'어려움', sub:'번호 6개 · 2초 동안 보기', on:'ltFree(6,2)'},
+      {cls:'e', ic:'🌱', title:'쉬움',   sub:'번호 4개 · 4초 동안 보기', on:'ltFree(4,4)'},
+      {cls:'m', ic:'🌿', title:'중간',   sub:'번호 5개 · 3초 동안 보기', on:'ltFree(5,3)'},
+      {cls:'h', ic:'🌳', title:'어려움', sub:'번호 6개 · 3초 동안 보기', on:'ltFree(6,3)'},
       {cls:'s', ic:'🪜', title:'단계 모드', sub:`맞힐수록 늘고 빨라져요 · 최고 ${best.stage?best.stage+'단계':'없음'}`, on:'ltStep()'}])}
     <button class="linkbtn" onclick="ltIntro()">⚙️ 개수·시간 직접 정하기</button>`;
 }
@@ -1005,8 +1005,8 @@ function ltCheck(){
    ===================================================== */
 const FG_LV = { e:{n:3,bent:false,name:'쉬움'}, m:{n:5,bent:false,name:'중간'}, h:{n:6,bent:true,name:'어려움'} };
 const FG_MODE = { basic:'기본', memo:'외우기', build:'길 만들기' };
-const FG_TIME = { e:5, m:10, h:15 };                  // 길 만들기 제한 시간(초)
-const FG_ANS  = { e:3, m:5, h:10 };                   // 기본·외우기: 도착 연잎을 누르는 제한 시간(초)
+const FG_TIME = { e:30, m:30, h:30 };                  // 길 만들기 제한 시간(초)
+const FG_ANS  = { e:5, m:7, h:10 };                   // 기본·외우기: 도착 연잎을 누르는 제한 시간(초)
 const FG_MEMO = 3;                                     // 외우기: 화살표 보여 주는 시간(초)
 const FG_BUILD = { e:{bent:[0,0], rock:0}, m:{bent:[1,1], rock:1}, h:{bent:[2,3], rock:2} };   // 길 만들기: 꺾인 화살표 수, 돌 수                 // 길 만들기 제한 시간(초)
 const FG = { lv:'e', mode:'basic', n:3, bent:false, steps:[], start:0, end:0, path:[], opts:[], ans:0, streak:0, busy:false, timers:[] };
