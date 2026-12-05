@@ -88,7 +88,7 @@
     .name{font-size:14px} .name input{width:96px;padding:0 2px}
     h1{font-size:28px;margin:2px 0 0;letter-spacing:1px}
     .sub{font-size:14px;margin:0 0 4px}
-    .deco{font-size:28px;top:24px}
+    .deco{font-size:26px;top:38px}
     .tabs{margin:4px -8px 6px;gap:5px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
       padding:0 8px;scrollbar-width:none}
     .tabs::-webkit-scrollbar{display:none}
@@ -155,6 +155,18 @@
   .game .ic{font-size:50px;flex:0 0 auto}
   .game b{display:block;font-size:27px}
   .game span{font-size:15px;font-weight:700;opacity:.75}
+  @media (max-width:480px){
+    #home .logo{font-size:48px} #home h1{font-size:34px} #home p.lead{margin-bottom:18px}
+    .game{padding:13px 16px;gap:13px;margin-bottom:11px;border-radius:18px}
+    .game .ic{font-size:40px} .game b{font-size:22px;white-space:nowrap} .game span{font-size:14px}
+  }
+  .addhome{margin-top:4px;background:#fffdf6;border:2px dashed #e9c98f;border-radius:16px;padding:10px 14px}
+  .addhome summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;text-align:center}
+  .addhome summary::-webkit-details-marker{display:none}
+  .addhome summary::after{content:' ▾';opacity:.6}
+  .addhome[open] summary::after{content:' ▴'}
+  .howto p{margin:10px 0 0;font-size:15px;line-height:1.55}
+  .howto .tip{opacity:.7;font-size:14px}
   .game.lotto{border-color:#8fb7ff;box-shadow:0 5px 0 #c9dbff}
 
   /* ===== 로또 ===== */
@@ -234,10 +246,54 @@
   .legend .arw{--aw:34px;animation:none}
   @media (max-height:700px){ .arw{--aw:44px} }
 
+  /* ===== 거꾸로 가위바위보 ===== */
+  #rps{background:#f3f3f3;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#2b2b2b}
+  #rps .inner{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+  #rps h2{text-align:center;font-size:clamp(25px,7.6vw,34px);margin:12px 0 6px;font-weight:900;line-height:1.3;min-height:2.6em;
+    display:flex;align-items:center;justify-content:center;white-space:pre-line}
+  #rps .desc{text-align:center;font-size:16px;line-height:1.55;margin:0 0 14px;opacity:.85}
+  .rcard{width:min(62vw,240px);aspect-ratio:1/1;margin:8px auto 0;background:#fff;border-radius:22px;display:flex;align-items:center;
+    justify-content:center;font-size:min(30vw,120px);box-shadow:0 3px 12px rgba(0,0,0,.06);position:relative;transition:background .15s}
+  .rcard.ok{background:#dcf5e3}.rcard.no{background:#ffe0de}
+  .rcard .fx{position:absolute;right:10px;top:6px;font-size:36px}
+  .rhands{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:auto;padding-top:16px}
+  .rhands button{aspect-ratio:3/4;border:6px solid #fbf6ec;background:#e9e5dd;border-radius:14px;font-size:min(14vw,58px);
+    cursor:pointer;box-shadow:0 8px 14px rgba(0,0,0,.08)}
+  .rhands button:active{transform:scale(.95);background:#ddd7cc}
+  .rhands span{display:block;font-size:15px;font-weight:800;color:#666;margin-top:4px;font-family:inherit}
+  .rstat{display:flex;justify-content:center;gap:18px;font-size:18px;font-weight:900;margin-top:10px}
+  #rps .bar i{background:#4caf6e}
+  #rps .chips button.on{border-color:#4caf6e;background:#4caf6e}
+  #rps .lbtn{background:#4caf6e;box-shadow:0 4px 0 #348a52}
+  .bigcount{font-size:110px;font-weight:900;text-align:center;margin:auto 0;animation:ballIn .3s ease-out}
+
   @media (max-height:700px){ .ball,.slot{width:74px;height:74px;font-size:33px} .keypad button{height:54px} .sleep{font-size:54px} }
+
+  /* ===== PC·태블릿 가로 화면: 판 옆에 단어 목록 ===== */
+  @media (min-width:900px) and (min-aspect-ratio:1/1){
+    .sheet{max-width:1080px;display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:26px;align-items:start}
+    .sheet>header,.sheet>.tabs,.sheet>.status{grid-column:1/-1}
+    .board{grid-column:1;width:100%;max-width:calc(100vh - 300px);max-width:calc(100dvh - 300px);justify-self:center;min-width:360px}
+    .words{grid-column:2;margin-top:18px}
+    #list{grid-template-columns:repeat(var(--pccols,2),1fr)!important;gap:14px 4px}
+    .status{max-width:none}
+  }
+  /* ===== 태블릿 세로: 로또·개구리·가위바위보 크게 ===== */
+  @media (min-width:700px) and (min-height:900px){
+    .screen .inner{zoom:1.35}
+  }
+  /* ===== 폰을 가로로 돌렸을 때 ===== */
+  .rotate{display:none}
+  @media (orientation:landscape) and (max-height:500px){
+    .rotate{display:flex;position:fixed;inset:0;z-index:99;background:var(--bg);flex-direction:column;align-items:center;
+      justify-content:center;font-size:22px;font-weight:800;gap:10px}
+    .rotate div{font-size:60px;animation:turn 1.6s ease-in-out infinite}
+    @keyframes turn{50%{transform:rotate(-90deg)}}
+  }
 </style>
 </head>
 <body>
+<div class="rotate"><div>📱</div>폰을 세로로 돌려 주세요</div>
 <div class="screen" id="home">
   <div class="inner">
     <div class="logo">🧠</div>
@@ -246,14 +302,25 @@
     <button class="game" onclick="location.hash='#word'"><span class="ic">🔎</span><div><b>낱말 찾기</b><span>숨어 있는 낱말을 찾아요</span></div></button>
     <button class="game lotto" onclick="location.hash='#lotto'"><span class="ic">🎱</span><div><b>로또 번호 기억</b><span>2초 동안 본 번호를 맞혀요</span></div></button>
     <button class="game" style="border-color:#8fd3a0;box-shadow:0 5px 0 #c6ebcf" onclick="location.hash='#frog'"><span class="ic">🐸</span><div><b>개구리 길 찾기</b><span>화살표대로 가면 어디에 도착할까요?</span></div></button>
+    <button class="game" style="border-color:#f4b37c;box-shadow:0 5px 0 #f9d8bb" onclick="location.hash='#rps'"><span class="ic">✊</span><div><b>거꾸로 가위바위보</b><span>지시대로 이기고, 지고, 비겨요</span></div></button>
+    <details class="addhome" id="addhome">
+      <summary>📲 홈 화면에 추가하기</summary>
+      <div class="howto">
+        <p><b>안드로이드(크롬)</b><br>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> (또는 <b>앱 설치</b>) → <b>추가</b></p>
+        <p><b>안드로이드(삼성 인터넷)</b><br>아래쪽 <b>≡</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b></p>
+        <p><b>아이폰·아이패드(사파리)</b><br>아래쪽(아이패드는 위쪽) <b>공유 버튼 ⬆️</b> → <b>홈 화면에 추가</b> → <b>추가</b></p>
+        <p class="tip">추가하면 바탕화면 아이콘을 눌러 바로 들어올 수 있어요.</p>
+      </div>
+    </details>
   </div>
 </div>
 
+<div class="screen hide" id="rps"><div class="inner" id="rpsIn"></div></div>
 <div class="screen hide" id="frog"><div class="inner" id="frogIn"></div></div>
 <div class="screen hide" id="lotto"><div class="inner" id="lottoIn"></div></div>
 
 <div class="start hide" id="start">
-  <button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
+  <button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
   <div class="logo">🔎📝</div>
   <h1>낱말 찾기</h1>
   <p>판 크기를 골라 주세요</p>
@@ -266,7 +333,7 @@
 
 <div class="sheet">
   <header>
-    <div class="name"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>반 이름: <input id="who" maxlength="12"></div>
+    <div class="name"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>반 이름: <input id="who" maxlength="12"></div>
     <span class="deco l" id="decoL">🐟</span><span class="deco r" id="decoR">🍩</span>
     <h1>[ <span id="title">간식 찾기</span> ]</h1>
     <p class="sub" id="sub">맛있는 간식을 찾아보세요.</p>
@@ -584,6 +651,7 @@ function setSize(n){
   N = n; COUNT = n;                                   // 6×6→6개, 8×8→8개, 10×10→10개
   $('gridwrap').style.setProperty('--n', n);
   $('list').style.setProperty('--cols', n/2);
+  $('list').style.setProperty('--pccols', n===10 ? 3 : 2);
   $('sizeBtn').textContent = `${n}×${n}`;
   let saved = cat; try{ saved = localStorage.getItem('ws_cat') || cat; }catch(e){}
   setCat(CATS[saved] ? saved : 'snack');
@@ -594,7 +662,7 @@ document.querySelectorAll('.mini').forEach(m => {
   m.style.gridTemplateColumns = `repeat(${n},1fr)`;
   m.innerHTML = '<i></i>'.repeat(n*n);
 });
-$('sizeBtn').onclick = () => { location.hash = '#word'; };
+$('sizeBtn').onclick = () => goTo('#word');
 
 /* =====================================================
    로또 번호 기억 게임
@@ -610,7 +678,7 @@ function ltBest(){ try{ return JSON.parse(localStorage.getItem('lotto_best')||'{
 function ltSaveOpt(){ try{ localStorage.setItem('lotto_opt', JSON.stringify({count:LT.count, sec:LT.sec})); }catch(e){} }
 
 function ltTop(){
-  return `<div class="ltop"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
+  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
     <span class="info">번호 ${LT.count}개 · ${LT.sec}초${LT.streak?` · 🔥 연속 ${LT.streak}번`:''}</span></div>`;
 }
 
@@ -766,7 +834,7 @@ function fgMake(){
 }
 
 function fgTop(){
-  return `<div class="ltop"><button class="homebtn" onclick="location.hash=''" aria-label="처음으로">🏠</button>
+  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
     <span class="info">화살표 ${FG.n}개${FG.bent?' · 꺾임':''}${FG.streak?` · 🔥 연속 ${FG.streak}번`:''}</span></div>`;
 }
 
@@ -843,22 +911,153 @@ function fgPick(i){
 }
 
 /* =====================================================
+   거꾸로 가위바위보
+   ===================================================== */
+const RP = { sec:30, lv:2, goal:'', hand:0, ok:0, no:0, end:0, timers:[], raf:0, on:false };
+try{ Object.assign(RP, JSON.parse(localStorage.getItem('rps_opt')||'{}')); }catch(e){}
+const RIN = () => $('rpsIn');
+const HANDS = ['✊','✌️','✋'], HNAME = ['바위','가위','보'];
+const beats = (a,b) => (a===0&&b===1)||(a===1&&b===2)||(a===2&&b===0);
+const SAY = {
+  win:  { easy:['이겨 주세요'], hard:['비기지도 말고\n지지도 말아주세요','지지도 말고\n비기지도 말아주세요'] },
+  lose: { easy:['져 주세요'],   hard:['이기지도 말고\n비기지도 말아주세요','비기지도 말고\n이기지도 말아주세요'] },
+  draw: { easy:['비겨 주세요'], hard:['이기지도 말고\n지지도 말아주세요','지지도 말고\n이기지도 말아주세요'] }
+};
+const rpClear = () => { RP.timers.forEach(clearTimeout); RP.timers = []; cancelAnimationFrame(RP.raf); RP.on = false; };
+const rpLater = (fn,ms) => RP.timers.push(setTimeout(fn,ms));
+const rpSave = () => { try{ localStorage.setItem('rps_opt', JSON.stringify({sec:RP.sec, lv:RP.lv})); }catch(e){} };
+function rpBest(){ try{ return JSON.parse(localStorage.getItem('rps_best')||'{}'); }catch(e){ return {}; } }
+const LVN = {1:'쉬움',2:'보통',3:'어려움'};
+
+function rpTop(){
+  return `<div class="ltop"><button class="homebtn" onclick="goHome()" aria-label="처음으로">🏠</button>
+    <span class="info">${LVN[RP.lv]} · ${RP.sec}초</span></div>`;
+}
+
+function rpIntro(){
+  rpClear();
+  const best = rpBest(), key = RP.lv+'_'+RP.sec;
+  const chip = (vals, cur, fn, lab) => `<div class="chips">${vals.map(v=>
+    `<button class="${cur===v?'on':''}" onclick="${fn}(${v})">${lab(v)}</button>`).join('')}</div>`;
+  RIN().innerHTML = `${rpTop()}
+    <h2>거꾸로 가위바위보</h2>
+    <p class="desc">위에 나온 손 모양을 보고<br><b>지시문대로</b> 이기거나, 지거나, 비겨 주세요.<br>제한 시간 동안 몇 개나 맞힐까요?</p>
+    <div class="opts">
+      <div class="opt"><b>난이도</b>${chip([1,2,3], RP.lv, 'rpSetL', v=>LVN[v])}</div>
+      <div class="opt"><b>제한 시간</b>${chip([20,30,60], RP.sec, 'rpSetS', v=>v+'초')}</div>
+      <div class="opt"><b>최고 기록</b><span style="font-weight:800">${best[key]!=null?`${best[key]}개 맞힘`:'아직 없어요'}</span></div>
+    </div>
+    <p class="desc" style="font-size:14px;margin-top:6px">쉬움: "이겨 주세요" 같은 지시만<br>보통: 섞어서 · 어려움: "이기지도 말고 지지도 말아주세요" 같은 지시만</p>
+    <div class="sleep">✊✌️✋</div>
+    <button class="lbtn" onclick="rpCount(3)">시작하기</button>`;
+}
+function rpSetL(v){ RP.lv = v; rpSave(); rpIntro(); }
+function rpSetS(v){ RP.sec = v; rpSave(); rpIntro(); }
+
+function rpCount(n){
+  rpClear();
+  if(n === 0) return rpGo();
+  RIN().innerHTML = `${rpTop()}<div class="bigcount">${n}</div>`;
+  rpLater(()=>rpCount(n-1), 700);
+}
+
+function rpGo(){
+  RP.ok = 0; RP.no = 0; RP.on = true; RP.end = performance.now() + RP.sec*1000;
+  RIN().innerHTML = `${rpTop()}
+    <div class="bar"><i id="rpBar"></i></div>
+    <div class="rstat"><span>⭕ <span id="rpOk">0</span></span><span>❌ <span id="rpNo">0</span></span></div>
+    <h2 id="rpSay"></h2>
+    <div class="rcard" id="rpCard"></div>
+    <div class="rhands">${HANDS.map((h,i)=>`<button onclick="rpAns(${i})">${h}<span>${HNAME[i]}</span></button>`).join('')}</div>`;
+  rpNext();
+  const tick = () => {
+    if(!RP.on) return;
+    const left = RP.end - performance.now();
+    $('rpBar').style.width = Math.max(0, left/(RP.sec*10)) + '%';
+    if(left <= 0) return rpDone();
+    RP.raf = requestAnimationFrame(tick);
+  };
+  RP.raf = requestAnimationFrame(tick);
+}
+
+function rpNext(){
+  let goal, hand;
+  do{ goal = ['win','lose','draw'][rnd(3)]; hand = rnd(3); } while(goal===RP.goal && hand===RP.hand);  // 같은 문제 연속 X
+  RP.goal = goal; RP.hand = hand;
+  const set = RP.lv===1 ? SAY[goal].easy : RP.lv===3 ? SAY[goal].hard : (rnd(3) ? SAY[goal].hard : SAY[goal].easy);
+  $('rpSay').textContent = set[rnd(set.length)].replace('\\n','\n');
+  const c = $('rpCard'); c.className = 'rcard'; c.innerHTML = HANDS[hand];
+}
+
+function rpAns(i){
+  if(!RP.on) return;
+  const c = RP.hand;
+  const right = RP.goal==='win' ? beats(i,c) : RP.goal==='lose' ? beats(c,i) : i===c;
+  const card = $('rpCard');
+  if(right){ RP.ok++; buzz(20); } else { RP.no++; buzz([40,40,40]); }
+  $('rpOk').textContent = RP.ok; $('rpNo').textContent = RP.no;
+  card.className = 'rcard ' + (right?'ok':'no');
+  card.innerHTML = HANDS[c] + `<span class="fx">${right?'⭕':'❌'}</span>`;
+  RP.on = false;                                      // 잠깐 결과 보여 주고 다음 문제
+  rpLater(() => { if(performance.now() < RP.end){ RP.on = true; rpNext(); RP.raf = requestAnimationFrame(function t(){
+      if(!RP.on) return; const left = RP.end - performance.now();
+      $('rpBar').style.width = Math.max(0,left/(RP.sec*10))+'%'; if(left<=0) return rpDone(); RP.raf = requestAnimationFrame(t); }); }
+    else rpDone(); }, right ? 250 : 550);
+}
+
+function rpDone(){
+  rpClear(); buzz([90,70,160]);
+  const best = rpBest(), key = RP.lv+'_'+RP.sec, isBest = RP.ok > (best[key] ?? -1);
+  if(isBest){ best[key] = RP.ok; try{ localStorage.setItem('rps_best', JSON.stringify(best)); }catch(e){} }
+  const total = RP.ok + RP.no, rate = total ? Math.round(RP.ok/total*100) : 0;
+  RIN().innerHTML = `${rpTop()}
+    <h2>${isBest && RP.ok ? '🏆 최고 기록!' : '끝!'}</h2>
+    <div class="opts" style="text-align:center;padding:22px 16px">
+      <div style="font-size:54px;font-weight:900;color:#4caf6e">${RP.ok}<span style="font-size:24px;color:#2b2b2b"> 개 맞힘</span></div>
+      <div style="font-size:18px;font-weight:800;margin-top:6px;opacity:.75">틀림 ${RP.no}개 · 정확도 ${rate}%</div>
+      <div style="font-size:16px;font-weight:700;margin-top:10px;opacity:.6">${LVN[RP.lv]} · ${RP.sec}초 최고 기록: ${best[key]}개</div>
+    </div>
+    <div class="sleep">${rate>=90?'🥇':rate>=70?'😄':'💪'}</div>
+    <button class="lbtn" onclick="rpCount(3)">다시 하기</button>
+    <button class="lbtn" style="background:#9a9a9a;box-shadow:0 4px 0 #7a7a7a" onclick="rpIntro()">설정 바꾸기</button>`;
+}
+
+/* =====================================================
    화면 이동 (#주소로 관리 → 폰 뒤로가기 지원)
    ===================================================== */
+const KNOWN = /^(#word(\/(6|8|10))?|#lotto|#frog|#rps)$/;
+let navStack = [location.hash], popN = 0;
+function goHome(){
+  const i = navStack.lastIndexOf('');
+  if(i >= 0 && i < navStack.length-1){ popN = navStack.length-1-i; history.go(-popN); }
+  else location.hash = '';
+}
+function goTo(h){
+  if(navStack[navStack.length-2] === h){ popN = 1; history.back(); }
+  else location.hash = h;
+}
 function route(){
-  const h = location.hash;
+  let h = location.hash;
+  if(popN){ navStack.length -= popN; popN = 0; }
+  else if(navStack.length > 1 && navStack[navStack.length-2] === h) navStack.pop();   // 폰 뒤로가기
+  else if(navStack[navStack.length-1] !== h) navStack.push(h);
+  if(h && h !== '#' && !KNOWN.test(h)){ history.replaceState(null, '', location.pathname + location.search); h = ''; navStack[navStack.length-1] = ''; }
   ltClear();
   $('done').classList.remove('show');
-  $('home').classList.toggle('hide', !(h==='' || h==='#'));
+  if(h === '#') h = '';
+  $('home').classList.toggle('hide', h !== '');
   $('start').classList.toggle('hide', h !== '#word');
   $('lotto').classList.toggle('hide', h !== '#lotto');
   $('frog').classList.toggle('hide', h !== '#frog');
+  $('rps').classList.toggle('hide', h !== '#rps');
+  rpClear();
   fgClear();
   const m = h.match(/^#word\/(6|8|10)$/);
   document.querySelector('.sheet').style.display = m ? '' : 'none';
   if(m) setSize(+m[1]);
   if(h === '#lotto'){ LT.streak = 0; ltIntro(); }
   if(h === '#frog'){ FG.streak = 0; fgIntro(); }
+  if(h === '#rps') rpIntro();
   window.scrollTo(0,0);
 }
 // PC 키보드로도 입력
@@ -869,6 +1068,7 @@ document.addEventListener('keydown', e => {
   else if(e.key === 'Enter'){ LT.inputs.every(v=>v!=='') ? ltCheck() : ltKey('next'); }
   else if(e.key === 'ArrowRight' || e.key === 'Tab'){ e.preventDefault(); ltKey('next'); }
 });
+if(matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('addhome').style.display = 'none';
 window.addEventListener('hashchange', route);
 route();
 </script>
