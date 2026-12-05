@@ -2,7 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fdf3e1">
 <title>낱말 찾기</title>
@@ -12,6 +14,10 @@
     --sel:#ffd75e; --red:#e8302a;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:light only;overscroll-behavior:none}
+  body{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input{-webkit-user-select:text;user-select:text}
+  #grid{touch-action:none}
   html,body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Jua","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
   body{min-height:100vh;display:flex;justify-content:center;padding:14px 10px 30px}
@@ -74,6 +80,33 @@
   .modal .big{font-size:56px}
   .modal h2{margin:6px 0}
   .modal p{margin:4px 0 16px;font-size:17px}
+
+  /* ===== 폰 (갤럭시 S25 등, 폭 ~360px) ===== */
+  @media (max-width:480px){
+    body{padding:max(8px,env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom))}
+    .name{font-size:14px} .name input{width:96px;padding:0 2px}
+    h1{font-size:28px;margin:2px 0 0;letter-spacing:1px}
+    .sub{font-size:14px;margin:0 0 4px}
+    .deco{font-size:28px;top:24px}
+    .tabs{margin:4px 0 6px;gap:5px}
+    .tabs button{font-size:14px;padding:4px 13px}
+    .status{margin:0 2px 5px}
+    #sel{font-size:18px;min-height:26px;letter-spacing:2px}
+    #count{font-size:14px}
+    .btn{font-size:13px;padding:6px 10px;border-radius:8px}
+    .board{padding:6px;border-radius:14px;box-shadow:0 0 0 4px #fde3bf inset}
+    /* 세로 공간이 모자라면 판을 줄여서 한 화면에 다 보이게 */
+    .gridwrap{max-width:calc(100dvh - 365px);margin:0 auto}
+    .cell{font-size:min(21px,5.6vw)}
+    .words{margin-top:15px;padding:16px 2px 4px;border-radius:12px}
+    .words .label{font-size:14px;top:-13px;padding:3px 14px}
+    #list{gap:0 2px}
+    .w{padding:2px 0 4px}
+    .w .em{font-size:30px}
+    .w .t{font-size:13px}
+    .w .circle{border-width:3px;inset:-1px 2%}
+    .modal{padding:22px 24px}
+  }
 </style>
 </head>
 <body>
@@ -209,10 +242,26 @@ function renderGrid(){
   grid.forEach((ch,i)=>{
     const d = document.createElement('div');
     d.className = 'cell'; d.textContent = ch; d.dataset.i = i;
-    d.addEventListener('pointerdown', e => { e.preventDefault(); tap(i); });
+    d.addEventListener('pointerdown', e => { e.preventDefault(); dragging = true; lastCell = i; tap(i); });
     el.appendChild(d);
   });
 }
+
+/* 손가락으로 쭉 밀어서 고르기 (누르기와 같이 동작) */
+let dragging = false, lastCell = -1;
+$('grid').addEventListener('pointermove', e => {
+  if(!dragging) return;
+  const t = document.elementFromPoint(e.clientX, e.clientY);
+  const c = t && t.closest('.cell');
+  if(!c) return;
+  const i = +c.dataset.i;
+  if(i === lastCell) return;
+  lastCell = i;
+  if(!path.includes(i)) tap(i);
+});
+['pointerup','pointercancel'].forEach(ev => window.addEventListener(ev, () => { dragging = false; lastCell = -1; }));
+
+const buzz = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
 
 function renderList(){
   const el = $('list'); el.innerHTML = '';
@@ -285,8 +334,10 @@ function markFound(w, cells){
 
   const card = document.querySelector(`.w[data-w="${w}"]`);
   if(card) card.classList.add('got');
+  buzz(60);
 
   if(found.size === words.length){
+    setTimeout(()=>buzz([90,70,90,70,160]), 400);
     const s = Math.round((Date.now()-startT)/1000);
     const who = $('who').value.trim();
     $('doneMsg').textContent = `${who ? who+', ' : ''}${Math.floor(s/60)}분 ${s%60}초 만에 ${words.length}개를 모두 찾았어요!`;
